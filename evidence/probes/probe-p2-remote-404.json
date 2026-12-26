@@ -1,0 +1,13 @@
+{
+  "tag": "probe-p2-remote-404",
+  "seconds": 47.44,
+  "total": 30,
+  "passed": 29,
+  "failed": 1,
+  "red": [
+    "t4"
+  ],
+  "failures": {
+    "t4": "AssertionError: {\"code\":502,\"msg\":\"ERP 请求失败\",\"data\":null}: expected 502 to be 404 // Object.is equality\n    at D:\\ClawHunt\\tmp\\p19068-rerun\\wt\\verifier\\token.test.ts:108:36\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modules/@vitest/runner/dist/index.js:533:5\n    at runTest (file:///D:/ClawHunt/tmp/p19068-rerun/wt/n"
+  }
+}

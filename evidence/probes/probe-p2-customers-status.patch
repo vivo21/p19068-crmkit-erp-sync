@@ -1,0 +1,26 @@
+diff --git a/src/repos/customersRepo.ts b/src/repos/customersRepo.ts
+index 48c62cc..3da618e 100644
+--- a/src/repos/customersRepo.ts
++++ b/src/repos/customersRepo.ts
+@@ -65,7 +65,7 @@ export async function listCustomers(page: number, pageSize: number): Promise<{ i
+   const rows = (
+     await pool.query(
+       `SELECT customer_id, name, email, phone, tier, status, version, updated_at
+-       FROM customers ORDER BY updated_at DESC, customer_id ASC LIMIT $1 OFFSET $2`,
++       FROM customers ORDER BY updated_at ASC, customer_id ASC LIMIT $1 OFFSET $2`,
+       [pageSize, (page - 1) * pageSize]
+     )
+   ).rows.map((r: any) => ({ ...r, version: Number(r.version), updated_at: new Date(r.updated_at).toISOString() }));
+diff --git a/src/services/statusService.ts b/src/services/statusService.ts
+index fac1818..64ca064 100644
+--- a/src/services/statusService.ts
++++ b/src/services/statusService.ts
+@@ -27,7 +27,7 @@ export async function getStatus(): Promise<StatusData> {
+     event_count: counts.event_count,
+     skipped_count: counts.skipped_count,
+     conflict_count: counts.conflict_count,
+-    failed_count: counts.skipped_count + counts.conflict_count,
++    failed_count: 0,
+     last_error: state.last_error
+   };
+ }

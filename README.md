@@ -61,4 +61,4 @@ bash verifier/run.sh
 - `fixtures/erp_events.json`：120 对冲突事件 + 80 对乱序事件
 - `verifier/`：`run.sh` 入口、`harness.mts` 工具、`global-setup.mts` 编排、5 个测试文件 30 例
 - `web/`：React 18 + Vite 5 前端（`src/App.tsx` 页面、`src/api.ts` 已给定接口客户端）
-- `evidence/`：8 份分支台账、全新克隆复验台账、本文件以外的文档证据
+- `evidence/`：8 份分支/补丁台账、全新克隆复验与规避复跑台账（`evidence/clone/`）、5 个判分加固变异探针的补丁与台账（`evidence/probes/`）

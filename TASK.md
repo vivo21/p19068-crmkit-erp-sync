@@ -140,9 +140,9 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
 | `verifier/token.test.ts`（5） | t1 | `expires_in=68`：首轮 30 页 `token_calls=1`、`pages=30`、`fetched=3000`；缓存有效期内再同步 `token_calls=0`；睡 8.3 秒后进入提前刷新窗，再同步 `token_calls=1` |
 | | t2 | 令牌失效后列表遇 401：`unauthorized_401=1`、`token_calls=1`、列表请求 2 次，成功且新增 1 行 |
 | | t3 | 同上，2 条新增：401 后只重取一次、只重放一次（`ok_list_responses=1`） |
-| | t4 | 10 个并发 `GET /api/customers/remote/:id`：`token_calls=1`、`unauthorized_401=10`、单客户请求 20 次、全部 200 |
+| | t4 | 10 个并发 `GET /api/customers/remote/:id`：`token_calls=1`、`unauthorized_401=10`、单客户请求 20 次、全部 200；另断言远程单客户 404 `对端客户不存在` 与取令牌失败 503 `ERP 令牌获取失败` |
 | | t5 | 令牌端点 500：`POST /api/sync` 回 503 `ERP 令牌获取失败`，游标与客户数不变；恢复后重跑成功拉 3 条 |
-| `verifier/sync.test.ts`（9） | s1 | 全量同步：`saw_updated_since=true`、`saw_cursor_param=true`；同时间戳 150 条全部入库；3,000 行逐字段与源数据一致 |
+| `verifier/sync.test.ts`（9） | s1 | 全量同步：`saw_updated_since=true`、`saw_cursor_param=true`；同时间戳 150 条全部入库；3,000 行逐字段与源数据一致；另断言真实 `GET /api/customers` 默认分页/排序/字段集/`pageSize` 上限与 `/api/status` 计数 |
 | | s2 | 满页末页即停：`pages=30`、`ok_list_responses=30`、`customer_list_requests=30`、零 401 |
 | | s3 | 新增 5 + 更新 2 后从游标续拉：`fetched=7`、`applied=7`、仅 1 次列表请求；`first_list_query` 的 `updated_since/cursor` 等于上次游标；字段正确；再同步为 0 |
 | | s4 | 注入从第 4 页起 500：首跑 502、库内 300 行、状态游标停在 `ERP-C-0300`；清除故障后续跑 `fetched=2700`、`pages=27`、只拉剩余 27 页、首查从第 3 页尾游标起、最终 3,000 行 |
@@ -153,17 +153,17 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
 | | b3 | 新增 250 条、第 2 页注入 1 次 429：`pages=3`、`fetched=250`、列表 4 次、等待 ≥950ms、250 条一条不少 |
 | `verifier/idem.test.ts`（5） | i1 | 同 `event_id` 推 3 次：第 1 次 `applied`、后 2 次 `duplicate`；库内 1 行；`event_log` 1 行且字段（`event_id/status/version/customer_id/type`）正确 |
 | | i2 | 同事件推 5 次 `event_log` 仍 1 行；`event_log(event_id)` 存在唯一索引；直插重复 `event_id` 报 `23505` |
-| | i3 | 120 对冲突夹具逐对：原版 200 `applied`，改版 409 `事件载荷与已接收记录不一致`；库内 120 行、流水 120 行；`event_conflicts` 120 行 120 个不同 `event_id`；抽查 5 行仍为原版载荷 |
+| | i3 | 120 对冲突夹具逐对：原版 200 `applied`，改版 409 `事件载荷与已接收记录不一致`；库内 120 行、流水 120 行；`event_conflicts` 120 行 120 个不同 `event_id`；抽查 5 行仍为原版载荷；另断言真实 `GET /api/conflicts` 默认分页/`id DESC` 排序/字段集/`pageSize` 上限 100，及 `/api/status` 的 `customer_count/conflict_count/skipped_count/failed_count` |
 | | i4 | `customer.created` v1 后 `customer.updated` v2：同一客户 1 行、终态 v2、流水 2 行；两条重推都 `duplicate`，仍 1 行 2 流水 |
 | | i5 | 10 路并发同 `event_id`：全部 200，恰 1 个 `applied` + 9 个 `duplicate`；库内 1 行；流水 1 行 `applied` |
 | `verifier/webhook.test.ts`（8） | v1 | v5 先到（`applied`）v3 迟到 → 200 `skipped`；客户仍是 v5 字段；`event_log` 该事件 `status=skipped, version=3`，共 2 行 |
 | | v2 | v5 后 v6 到 → `applied`，字段覆盖为 v6 的 `name/email/tier/updated_at` |
 | | v3 | v5 之后：同版本同载荷、同版本不同载荷（不同 `event_id`）均 200 `skipped`，客户行不变、不新建、不重复；流水 `applied/skipped/skipped` |
-| | v4 | X（v2→v3）与 Y（v3→v2 乱序）终态逐字段相同且为高版；80 对乱序夹具（偶数对先高后低、奇数对先低后高）终态全等于高版；乱序流水聚合 `applied=120, skipped=40` |
+| | v4 | X（低→高）与 Y（高→低）终态逐字段相同且为高版；80 对乱序夹具（偶数对先高后低、奇数对先低后高）终态全等于高版；乱序流水聚合 `applied=120, skipped=40`；末尾另跑 40 轮跨 `event_id` 并发高低版本对，每轮库内版本必须等于高版 |
 | | g1 | 正确 HMAC-SHA256 签名（当前时间戳）→ 200 `applied`，库内 1 行 |
 | | g2 | 改载荷一个字（原签名）→ 401 `签名校验失败`；改签名末位 → 401；库内零行、零流水、零冲突 |
-| | g3 | 时间戳偏差 `-301s / -9999s / +301s` → 401 `时间戳超出允许窗口`；偏差 `-240s`（窗内）→ 200 `applied` |
-| | g4 | 缺 `x-erp-signature` 或缺 `x-erp-timestamp` → 400 `缺少签名头`；签名非 64 位十六进制或时间戳非数字 → 400 `签名头格式错误`；翻转签名首位/中位均 401 且响应体完全一致；非 JSON 请求体 → 400 `请求体不是合法 JSON`；全程零入库 |
+| | g3 | 时间戳偏差 `-305s / -9999s / +305s` → 401 `时间戳超出允许窗口`；偏差 `-240s`（窗内）→ 200 `applied` |
+| | g4 | 缺 `x-erp-signature` 或缺 `x-erp-timestamp` 或签名为空 → 400 `缺少签名头`；签名非 64 位十六进制或时间戳非数字 → 400 `签名头格式错误`；翻转签名首位/中位均 401 且响应体完全一致；非 JSON 请求体 → 400 `请求体不是合法 JSON`；7 类非法事件体 → 400 `事件体不合法`；全程零入库 |
 | `verifier/ui.test.ts`（3） | u1 | jsdom 渲染 `App`：`status-card` 存在，`status-cursor` 文本含 `cursor_ts`，`status-failed` 文本含失败数 |
 | | u2 | 冲突 23 条、每页 10：首屏 10 行（`EV-CONFLICT-001` 起）、`conflict-page` 含 `1 / 3`、上一页禁用；点下一页 → 011 起、`2 / 3`、上一页可用；再点 → 3 行、`3 / 3`、下一页禁用；点上一页 → `2 / 3` |
 | | u3 | 同步请求挂起时 `sync-btn` 立刻 `disabled`，期间连点两次 `syncCalls` 仍为 1；请求完成后恢复可用且 `syncCalls=1` |
@@ -186,7 +186,7 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
   `git apply` 后各自 30/30（`evidence/ledger-main+fix-patch.json`、`evidence/ledger-main+alt-patch.json`）。
 - 判分资产 = `verifier/` 8 文件 + `vitest.config.ts` + `mock-erp/` 2 文件 + `fixtures/erp_events.json` +
   `migrations/001_crmkit.sql` + `scripts/` 3 文件 + `package.json` + `package-lock.json` + `tsconfig.json`，共 19 个，
-  六个分支逐字节一致（聚合 sha256 `f14bcf93e5f53c3ec8f8b63cdcb3744414dacedf482431bb789cef57f35bf664`，逐文件见 `EVIDENCE.md §1`）。
+  六个分支逐字节一致（聚合 sha256 `75656ab7231772185ed82b98e1a0026f9c5bb1475647f948ce7c67e43a21bf63`，逐文件见 `EVIDENCE.md §1`）。
 
 ## 6. 环境与启动
 
@@ -200,7 +200,7 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
 
 | 验收条 | 要求 | 交付证据 |
 |---|---|---|
-| AC1 题包 | 题面、3 轮轨迹、初始工程（Express 5 + TS 5 + pg 8 + React 18 + Vite）、mock-erp 对端桩、迁移 SQL、参考补丁、30 例 verifier | `TASK.md`、`trajectory.md`、`main`/`solution-ref` 树、`mock-erp/`、`migrations/001_crmkit.sql`、`solution/fix.patch`、`verifier/` |
+| AC1 题包 | 题面、3 轮轨迹、初始工程（Express 5 + TS 5 + pg 8 + React 18 + Vite）、mock-erp 对端桩、迁移 SQL、参考补丁、30 例 verifier | `TASK.md`、`trajectory.md`（3 轮构建 + 1 轮交叉验证加固）、`main`/`solution-ref` 树、`mock-erp/`、`migrations/001_crmkit.sql`、`solution/fix.patch`、`verifier/` |
 | AC2 独立启动 | 迁移、起桩、起服务、构建前端在本机可复现 | `README.md`、`EVIDENCE.md §2`（全新克隆复验）、`evidence/clone/*` |
 | AC3 30 例 verifier | 令牌 5、增量 6、幂等 5、乱序 4、验签 4、退避 3、前端 3 | `verifier/token.test.ts`、`sync.test.ts`、`idem.test.ts`、`webhook.test.ts`、`ui.test.ts` |
 | AC4 区分度 | 三类规避实现被对应面拦住；第二正确实现同跑 30 例全过 | `evidence/ledger-evade-1/2/3.json`、`evidence/ledger-alt-ref.json`、`EVIDENCE.md §5/§6` |
@@ -223,6 +223,7 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
 ## 10. 与竞标承诺的偏差（如实，以实测台账为准）
 
 1. **补丁文件名**：承诺写 `solution/sync.patch`，实际交付 `solution/fix.patch`（参考解）与 `alt/fix.patch`（第二实现）。
+   另：承诺入口写 `run.sh`，实际唯一入口为 `verifier/run.sh`（仓库根运行 `bash verifier/run.sh`）。
 2. **mock-erp 文件数**：承诺写 6 文件，实际 `mock-erp/` 为 2 文件（`server.js` 与 `data/customers.json`）；
    令牌、增量分页、单客户查询、故障/限流/令牌失效注入与统计计数集中在这 2 个文件里。
 3. **工程文件数**：承诺写初始 24 源文件 / 参考解 30 源文件。实际：`main` 基线交付时为 32 个受控文件
@@ -242,4 +243,12 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
 7. **依赖清单**：承诺 AC5 列 Express、pg、zod、React、Vite、node-fetch。实际未安装 zod 与 node-fetch：
    请求校验为手写（`src/services/webhookService.ts` 的 `parseEvent`），HTTP 客户端用 Node 22 内置 `fetch`。
    实际依赖与许可证以 `SOURCES.md` 为准。
-8. **判分耗时**：承诺未写具体秒数；实测单次 31–53 秒（`EVIDENCE.md §2`），在 30 秒单例超时与串行约束下稳定。
+8. **判分耗时**：承诺未写具体秒数；实测单次约 31–94 秒（视分支与负载，`EVIDENCE.md §2/§3`），在 30 秒单例超时与串行约束下稳定。
+9. **`evade-1` 靶面与 AC4「应用层 if 判版本后写库」的关系**：交付分支 `evade-1` 取的是更直接的「去版本守卫、按到达顺序恒覆盖」（27 绿 3 红 `{v1,v3,v4}`，红集与前版一致）；
+   竞标原文点名的「保留应用层 `if` 判版本、但去掉原子写保护（非原子 check-then-write）」不另建分支，改以变异探针
+   `evidence/probes/probe-p1-nonatomic.patch` 与对应台账 `probe-p1-nonatomic.json` 给出：在 `solution-ref` 去掉 `lockCustomerVersion`
+   的 `FOR UPDATE` 后实测 29 绿 1 红、恰红 `v4`（40 轮跨 `event_id` 并发高低版本对中 39 轮版本回退）；同探针在未加固前判分器下曾 30/30 假绿。
+10. **「时钟可拨」的实现方式**：实施路径提到时钟可拨，实际判分与参考解均未注入假时钟，而是按真实时钟 + 固定偏移构造
+    （令牌提前刷新窗用 `expires_in=68` 真实休眠 8.3 秒跨过 8 秒有效窗；时间窗断言用相对 `Math.floor(Date.now()/1000)` 的偏移 ±305s/±240s，越界余量 5 秒避免跨秒抖动）。
+11. **普通字符串 `!==` 比较的判分边界**：完整 64 位十六进制签名的普通字符串 `!==` 在功能输出上与 `timingSafeEqual` 等价，HTTP 黑盒不做时序统计
+    无法稳定区分；判分器能确定性拦住的是「截断比较」（如 `evade-2` 只比前 16 位，`g2` 翻转末位判红）与「错签响应因翻转位置不同而不同」，`g4` 同时以翻转首位/中位响应体完全一致作行为代理。

@@ -1,0 +1,13 @@
+{
+  "tag": "probe-p1-nonatomic",
+  "seconds": 59.64,
+  "total": 30,
+  "passed": 29,
+  "failed": 1,
+  "red": [
+    "v4"
+  ],
+  "failures": {
+    "v4": "AssertionError: 40 轮跨 event_id 并发高低版本对每轮都必须收敛到高版本: expected 39 to be +0 // Object.is equality\n    at D:\\ClawHunt\\tmp\\p19068-rerun\\wt\\verifier\\webhook.test.ts:220:60\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modules/@vitest/runner/dist/index.js:533:5\n    at runTest (file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modu"
+  }
+}

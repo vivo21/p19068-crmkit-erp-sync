@@ -1,0 +1,13 @@
+{
+  "tag": "probe-p2-event-body",
+  "seconds": 46.77,
+  "total": 30,
+  "passed": 29,
+  "failed": 1,
+  "red": [
+    "g4"
+  ],
+  "failures": {
+    "g4": "AssertionError: bad event 2: {\"code\":0,\"msg\":\"ok\",\"data\":{\"status\":\"applied\",\"event_id\":\"EV-BAD-3\",\"customer_id\":\"B3\",\"version\":0}}: expected 200 to be 400 // Object.is equality\n    at D:\\ClawHunt\\tmp\\p19068-rerun\\wt\\verifier\\webhook.test.ts:338:55\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modules/@vitest/runner/d"
+  }
+}

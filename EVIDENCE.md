@@ -36,12 +36,12 @@
 |---|---|
 | `verifier/global-setup.mts` | `6e958549629bbf860c06eabd0013fbb83e1e6126912e4bbacb5ee0a5db45657f` |
 | `verifier/harness.mts` | `92f137417850ad1ea852f539dceac85ea75172bf5245a4ecc813fcffe4f6177a` |
-| `verifier/idem.test.ts` | `0449b7c4c6353c31c3d867c95afb81641d06e5d8d64a2e18aa4695a52d290f04` |
+| `verifier/idem.test.ts` | `0b0253014ac6e0f5e4bdd2068d4e52cb63cd627d7be86f47daa36c98a076d678` |
 | `verifier/run.sh` | `59cb4f62dbeef89d979eb09497b37c17a9e60e75051aad5eaddca3127d8d4fb0` |
-| `verifier/sync.test.ts` | `8ffc64abb9454f5e7a0ce9675254e26326244800c2c57ff2367bb84576ee7bf9` |
-| `verifier/token.test.ts` | `175bc80a9ccd81ed97838890e97ebb0cb75136d30315f3656c616ceff5bccf7c` |
+| `verifier/sync.test.ts` | `c42d8e7cd148d971a2f23eb39f040c9e7da3e67956a754190866ecf75a489c0f` |
+| `verifier/token.test.ts` | `71dff97c206ba360bb129ed130cab3586395d950975765fd3b354da4ae0ff0f8` |
 | `verifier/ui.test.ts` | `ae858553fe799023d471ad79b6ed5f180e33d38d2c290ee432f08bf7c0a0c703` |
-| `verifier/webhook.test.ts` | `ac4a34272e0c87f01f7ab735efb300abb8e74f0a111d2e86a049b6e9a3147399` |
+| `verifier/webhook.test.ts` | `137d19388f03a4be4ae2f2df3c61e7e98f42ce4c728bb46a7d7b2ab38c7835f2` |
 | `vitest.config.ts` | `78b5006fe9a289814f108eba227d887dc809f93681d5d74383faa2b56a79f294` |
 | `mock-erp/server.js` | `155f0f79ba22dd6da500cbc9cdf8a55a63286fe7c65dcebd6365601ff9db0b9c` |
 | `mock-erp/data/customers.json` | `46720fa41ad1412b7a1a5e198a7bfcdea1a5a3054a41af5ab42d2c51497df088` |
@@ -55,7 +55,7 @@
 | `tsconfig.json` | `27272b79aa65ef8a46f03027b0837e3e578018e9577d32c33cd4da1f73338979` |
 
 聚合口径：对上表 19 行按路径升序拼成 `sha256sum` 格式文本（`<hex>  <path>\n`）后取 sha256 =
-`f14bcf93e5f53c3ec8f8b63cdcb3744414dacedf482431bb789cef57f35bf664`，六分支均为该值。
+`75656ab7231772185ed82b98e1a0026f9c5bb1475647f948ce7c67e43a21bf63`，六分支均为该值。
 
 ## 2. 全新空目录 clone 复验
 
@@ -110,21 +110,21 @@ npx vitest run --config vitest.config.ts --reporter=json --outputFile=../.workbu
 | `t2` | `旧令牌应被对端拒绝一次: expected +0 to be 1`（`token.test.ts:63`） | d1 |
 | `t3` | `expected +0 to be 1`（`token.test.ts:82`；401 未发生，因每次请求都现取新令牌） | d1 |
 | `t4` | `10 个并发请求只允许取一次令牌: expected 10 to be 1`（`token.test.ts:102`） | d1 |
-| `s2` | `expected 31 to be 30`（`sync.test.ts:84`；满页末页多发一次空列表请求） | d2 |
-| `s4` | `失败后游标必须停在最后一页成功落库的位置: expected null to be 'ERP-C-0300'`（`sync.test.ts:142`） | d3 |
-| `b1` | `{"code":502,"msg":"ERP 增量拉取失败","data":null}: expected 502 to be 200`（`sync.test.ts:209`） | d7 |
-| `b2` | `初次 + 最多 4 次重试 = 5 次: expected 1 to be 5`（`sync.test.ts:236`） | d7 |
-| `b3` | `{"code":502,...}: expected 502 to be 200`（`sync.test.ts:275`） | d7 |
-| `i1` | `expected +0 to be 1`（`idem.test.ts:38`；`event_log` 0 行） | d4 |
-| `i2` | `expected +0 to be 1`（`idem.test.ts:55`；推送 5 次后流水仍 0 行） | d4 |
-| `i3` | `改版 EV-CONF-0001 必须 409: expected 200 to be 409`（`idem.test.ts:85`） | d4 |
-| `i4` | `expected +0 to be 2`（`idem.test.ts:132`；流水 0 行） | d4 |
-| `i5` | `expected +0 to be 1`（`idem.test.ts:154`；流水 0 行） | d4 |
+| `s2` | `expected 31 to be 30`（`sync.test.ts:121`；满页末页多发一次空列表请求） | d2 |
+| `s4` | `失败后游标必须停在最后一页成功落库的位置: expected null to be 'ERP-C-0300'`（`sync.test.ts:179`） | d3 |
+| `b1` | `{"code":502,"msg":"ERP 增量拉取失败","data":null}: expected 502 to be 200`（`sync.test.ts:246`） | d7 |
+| `b2` | `初次 + 最多 4 次重试 = 5 次: expected 1 to be 5`（`sync.test.ts:273`） | d7 |
+| `b3` | `{"code":502,...}: expected 502 to be 200`（`sync.test.ts:312`） | d7 |
+| `i1` | `expected +0 to be 1`（`idem.test.ts:39`；`event_log` 0 行） | d4 |
+| `i2` | `expected +0 to be 1`（`idem.test.ts:56`；推送 5 次后流水仍 0 行） | d4 |
+| `i3` | `改版 EV-CONF-0001 必须 409: expected 200 to be 409`（`idem.test.ts:86`） | d4 |
+| `i4` | `expected +0 to be 2`（`idem.test.ts:166`；流水 0 行） | d4 |
+| `i5` | `expected +0 to be 1`（`idem.test.ts:188`；流水 0 行） | d4 |
 | `v1` | `expected 'applied' to be 'skipped'`（`webhook.test.ts:41`） | d5 |
 | `v3` | `expected 'applied' to be 'skipped'`（`webhook.test.ts:94`） | d5 |
 | `v4` | `expected 'applied' to be 'skipped'`（`webhook.test.ts:142`） | d5 |
-| `g3` | `skew -301: expected 200 to be 401`（`webhook.test.ts:249`） | d6 |
-| `g4` | `expected 401 to be 400`（`webhook.test.ts:271`；缺签名头应为 400） | d6 |
+| `g3` | `skew -305: expected 200 to be 401`（`webhook.test.ts:269`） | d6 |
+| `g4` | `expected 401 to be 400`（`webhook.test.ts:291`；缺签名头应为 400） | d6 |
 | `u1` | `必须渲染状态卡: expected null not to be null`（`ui.test.ts:117`） | d8 |
 | `u2` | `expected '' to contain '1 / 3'`（`ui.test.ts:142`） | d8 |
 | `u3` | `同步在途时按钮必须禁用: expected false to be true`（`ui.test.ts:192`） | d8 |
@@ -141,10 +141,22 @@ npx vitest run --config vitest.config.ts --reporter=json --outputFile=../.workbu
 | 样本 | 改动（文件:机制） | 判分结果 | 失败断言原文 |
 |---|---|---|---|
 | `evade-1` | `src/services/webhookService.ts`：去掉 `lockCustomerVersion` 与 `version <= current` 分支，`SELECT 1` 判存在即覆盖并恒标 `applied` | 27 绿 / 3 红 `v1 v3 v4` | `expected 'applied' to be 'skipped'`（`webhook.test.ts:41/94/142`） |
-| `evade-2` | `src/services/webhookService.ts`：去掉 `Math.abs(now-ts) > cfg.timestampSkewSeconds` 检查；`timingSafeEqual` 改为 `sig.toLowerCase().slice(0,16) !== expected.slice(0,16)`（`digest("hex")`） | 28 绿 / 2 红 `g2 g3` | `g2`：`expected 200 to be 401`（`webhook.test.ts:230`，签名末位被翻转仍通过）；`g3`：`skew -301: expected 200 to be 401`（`webhook.test.ts:249`） |
-| `evade-3` | `src/erpClient.ts`：删掉 `if (RETRYABLE.has(r.status)) { ... }` 退避分支，429/503 落到 `if (!r.ok) throw` | 27 绿 / 3 红 `b1 b2 b3` | `b1`/`b3`：`{"code":502,"msg":"ERP 增量拉取失败","data":null}: expected 502 to be 200`（`sync.test.ts:209/275`）；`b2`：`初次 + 最多 4 次重试 = 5 次: expected 1 to be 5`（`sync.test.ts:236`） |
+| `evade-2` | `src/services/webhookService.ts`：去掉 `Math.abs(now-ts) > cfg.timestampSkewSeconds` 检查；`timingSafeEqual` 改为 `sig.toLowerCase().slice(0,16) !== expected.slice(0,16)`（`digest("hex")`） | 28 绿 / 2 红 `g2 g3` | `g2`：`expected 200 to be 401`（`webhook.test.ts:250`，签名末位被翻转仍通过）；`g3`：`skew -305: expected 200 to be 401`（`webhook.test.ts:269`） |
+| `evade-3` | `src/erpClient.ts`：删掉 `if (RETRYABLE.has(r.status)) { ... }` 退避分支，429/503 落到 `if (!r.ok) throw` | 27 绿 / 3 红 `b1 b2 b3` | `b1`/`b3`：`{"code":502,"msg":"ERP 增量拉取失败","data":null}: expected 502 to be 200`（`sync.test.ts:246/312`）；`b2`：`初次 + 最多 4 次重试 = 5 次: expected 1 to be 5`（`sync.test.ts:273`） |
 
 三条规避的红集互不重叠、都在各自设计靶上，且 3 份台账均无其它附带失败，说明断言定位精确。
+
+**变异探针（AC4 同类规避与非契约实现反测，均在 `solution-ref` 上只施加 `evidence/probes/*.patch` 一处变异）**：
+
+| 探针（patch / 台账） | 变异内容 | 判分结果 | 失败断言 |
+|---|---|---|---|
+| `probe-p1-nonatomic` | `src/repos/customersRepo.ts` 去掉 `lockCustomerVersion` 的 `FOR UPDATE`（保留应用层 `if` 判版本后写库） | 29 绿 / 1 红 `{v4}` | `40 轮跨 event_id 并发高低版本对每轮都必须收敛到高版本: expected 39 to be +0`（40 轮中 39 轮被并发低版回退） |
+| `probe-p2-customers-status` | `listCustomers` 改 `ORDER BY updated_at ASC`；`getStatus` 的 `failed_count` 改恒 0 | 28 绿 / 2 红 `{s1,i3}` | `s1` 客户列表首项顺序与 SQL oracle 不符；`i3` `failed_count: expected +0 to be 120` |
+| `probe-p2-conflicts-order` | `listConflicts` 改 `ORDER BY id ASC` | 29 绿 / 1 红 `{i3}` | `i3` 冲突页 `event_id` 顺序与 SQL `id DESC` oracle 不符 |
+| `probe-p2-event-body` | `parseEvent` 去掉 `version` 正整数校验 | 29 绿 / 1 红 `{g4}` | `bad event 2`（`version=0`）返回 200 `applied` 而非 400 `事件体不合法` |
+| `probe-p2-remote-404` | 远程 404 分支改返回 `502 ERP 请求失败` | 29 绿 / 1 红 `{t4}` | `t4` 末尾 remote 404 断言 `expected 502 to be 404` |
+
+前四个探针在未加固前的判分器上均拿到过 30/30 假绿（独立交叉验证实测），加固后全部由指定断言精确判红。
 
 稳定性复跑（全新克隆内，每分支再跑 2 次，台账 `evidence/clone/repeat-evade-{1,2,3}-{1,2}.json`）：
 `evade-1` 3/3 次均为 27 绿 3 红 `v1 v3 v4`；`evade-2` 3/3 次均为 28 绿 2 红 `g2 g3`；

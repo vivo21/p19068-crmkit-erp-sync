@@ -1,0 +1,13 @@
+diff --git a/src/repos/eventsRepo.ts b/src/repos/eventsRepo.ts
+index f0f09b5..98768d4 100644
+--- a/src/repos/eventsRepo.ts
++++ b/src/repos/eventsRepo.ts
+@@ -47,7 +47,7 @@ export async function listConflicts(page: number, pageSize: number): Promise<{ i
+   const total = (await pool.query("SELECT count(*)::int AS n FROM event_conflicts")).rows[0].n as number;
+   const items = (
+     await pool.query(
+-      "SELECT id, event_id, reason, created_at FROM event_conflicts ORDER BY id DESC LIMIT $1 OFFSET $2",
++      "SELECT id, event_id, reason, created_at FROM event_conflicts ORDER BY id ASC LIMIT $1 OFFSET $2",
+       [pageSize, (page - 1) * pageSize]
+     )
+   ).rows.map((r: any) => ({ ...r, created_at: new Date(r.created_at).toISOString() }));

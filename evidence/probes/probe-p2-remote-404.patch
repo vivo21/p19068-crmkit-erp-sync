@@ -1,0 +1,13 @@
+diff --git a/src/routes/index.ts b/src/routes/index.ts
+index b3b061a..486871d 100644
+--- a/src/routes/index.ts
++++ b/src/routes/index.ts
+@@ -35,7 +35,7 @@ export function registerRoutes(app: Express, deps: { cfg: Config; erp: ErpClient
+       res.json({ code: 0, msg: "ok", data: j.data });
+     } catch (e) {
+       if (e instanceof TokenError) return fail(res, 503, "ERP 令牌获取失败");
+-      if (e instanceof ErpHttpError && e.status === 404) return fail(res, 404, "对端客户不存在");
++      if (e instanceof ErpHttpError && e.status === 404) return fail(res, 502, "ERP 请求失败");
+       fail(res, 502, "ERP 请求失败");
+     }
+   });

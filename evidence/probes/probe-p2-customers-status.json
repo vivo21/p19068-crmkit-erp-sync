@@ -1,0 +1,15 @@
+{
+  "tag": "probe-p2-customers-status",
+  "seconds": 47.12,
+  "total": 30,
+  "passed": 28,
+  "failed": 2,
+  "red": [
+    "i3",
+    "s1"
+  ],
+  "failures": {
+    "i3": "AssertionError: expected +0 to be 120 // Object.is equality\n    at D:\\ClawHunt\\tmp\\p19068-rerun\\wt\\verifier\\idem.test.ts:140:29\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modules/@vitest/runner/dist/index.js:533:5\n    at runTest (file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modules/@vitest/runner/dist/index.js:1056",
+    "s1": "AssertionError: expected [ 'ERP-C-0001', 'ERP-C-0002', …(18) ] to deeply equal [ 'ERP-C-3000', 'ERP-C-2999', …(18) ]\n    at D:\\ClawHunt\\tmp\\p19068-rerun\\wt\\verifier\\sync.test.ts:95:63\n    at processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at file:///D:/ClawHunt/tmp/p19068-rerun/wt/node_modules/@vitest/runner/dist/index.js:533:5\n    at runTest (file:///D:/ClawHunt/tmp/p19068"
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/src/repos/customersRepo.ts b/src/repos/customersRepo.ts
+index 48c62cc..a4091e5 100644
+--- a/src/repos/customersRepo.ts
++++ b/src/repos/customersRepo.ts
+@@ -38,7 +38,7 @@ export async function upsertSynced(tx: Queryable, c: CustomerPayload): Promise<v
+ 
+ // 行锁读取当前版本：同客户的事件写入在事务内串行化
+ export async function lockCustomerVersion(tx: Queryable, customerId: string): Promise<number | null> {
+-  const r = await tx.query("SELECT version FROM customers WHERE customer_id = $1 FOR UPDATE", [customerId]);
++  const r = await tx.query("SELECT version FROM customers WHERE customer_id = $1 ", [customerId]);
+   if ((r.rowCount ?? 0) === 0) return null;
+   return Number(r.rows[0].version);
+ }

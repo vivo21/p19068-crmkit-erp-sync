@@ -1,0 +1,13 @@
+diff --git a/src/services/webhookService.ts b/src/services/webhookService.ts
+index 35f0d66..7c8e3e8 100644
+--- a/src/services/webhookService.ts
++++ b/src/services/webhookService.ts
+@@ -27,7 +27,7 @@ function parseEvent(evt: any): { event_id: string; type: string; data: CustomerP
+   for (const f of ["name", "email", "phone", "tier", "status"]) {
+     if (typeof d[f] !== "string") return null;
+   }
+-  if (!Number.isInteger(Number(d.version)) || Number(d.version) < 1) return null;
++  if (d.version === undefined || d.version === null) return null;
+   if (Number.isNaN(Date.parse(d.updated_at))) return null;
+   return {
+     event_id: evt.event_id,
