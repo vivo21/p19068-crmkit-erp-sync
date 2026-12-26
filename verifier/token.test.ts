@@ -102,6 +102,21 @@ describe("令牌：缓存、401 重放与失败不前移", () => {
     expect(st.token_calls, "10 个并发请求只允许取一次令牌").toBe(1);
     expect(st.unauthorized_401).toBe(10);
     expect(st.customer_get_requests, "10 次被拒 + 10 次重放").toBe(20);
+
+    // §3.3 单客户远程查询契约：404 文案与取令牌失败 503 文案
+    const r404 = await appGet("/api/customers/remote/DOES-NOT-EXIST");
+    expect(r404.status, r404.text).toBe(404);
+    expect(r404.body).toEqual({ code: 404, msg: "对端客户不存在", data: null });
+
+    await mockConfig({ token_fail: 500 });
+    await mockPost("/_control/tokens/invalidate");
+    try {
+      const r503 = await appGet("/api/customers/remote/ERP-C-0001");
+      expect(r503.status, r503.text).toBe(503);
+      expect(r503.body).toEqual({ code: 503, msg: "ERP 令牌获取失败", data: null });
+    } finally {
+      await mockConfig({ token_fail: null });
+    }
   });
 
   it("t5 取令牌失败返回 503 且不前移游标", async () => {
