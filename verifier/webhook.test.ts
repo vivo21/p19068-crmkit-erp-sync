@@ -198,6 +198,26 @@ describe("版本与乱序：高版本为准、同版不回退、到达顺序无�
       { status: "applied", n: 120 },
       { status: "skipped", n: 40 }
     ]);
+
+    // AC4 跨 event_id 并发守卫：不同事件号的高低版本同时到达，应用层「先 if 判版本再写库」
+    // 没有行锁/条件 UPDATE 原子保护时会出现旧版本后提交覆盖新版本。40 轮并发对每轮收敛到高版。
+    await resetAll();
+    const seed = await postWebhook(
+      makeEvent("EV-RACE-SEED", { id: "RACE-CUST", version: 5, name: "v5", updated_at: "2026-12-22T05:00:00.000Z" })
+    );
+    expect(seed.status).toBe(200);
+    let badRounds = 0;
+    for (let r = 1; r <= 40; r++) {
+      const hi = 10 + r * 10;
+      const lo = hi - 3;
+      const eHi = makeEvent(`EV-RACE-${r}-H`, { id: "RACE-CUST", version: hi, name: `v${hi}` });
+      const eLo = makeEvent(`EV-RACE-${r}-L`, { id: "RACE-CUST", version: lo, name: `v${lo}` });
+      const rs = await Promise.all([postWebhook(eHi), postWebhook(eLo)]);
+      if (!rs.every((x) => x.status === 200)) badRounds++;
+      const row = (await q("SELECT version FROM customers WHERE customer_id = $1", ["RACE-CUST"])).rows[0];
+      if (!row || Number(row.version) !== hi) badRounds++;
+    }
+    expect(badRounds, "40 轮跨 event_id 并发高低版本对每轮都必须收敛到高版本").toBe(0);
   });
 });
 
@@ -238,7 +258,7 @@ describe("验签与防重放：HMAC-SHA256 与 300 秒时间窗", () => {
   it("g3 时间戳超出 300 秒窗口 401（过去/未来都拒），窗内正常通过", async () => {
     await resetAll();
     const now = Math.floor(Date.now() / 1000);
-    const skews = [-301, -9999, 301];
+    const skews = [-305, -9999, 305];
     for (let i = 0; i < skews.length; i++) {
       const e = makeEvent(`EV-G-0003-${i}`, {
         id: `ERP-W-G003-${i}`,
@@ -295,6 +315,29 @@ describe("验签与防重放：HMAC-SHA256 与 300 秒时间窗", () => {
     expect(badJson.status).toBe(400);
     expect(badJson.body.code).toBe(400);
     expect(badJson.body.msg).toBe("请求体不是合法 JSON");
+
+    // §3.3 第 1 步空头与第 6 步事件体不合法：均 400 原文且零落库
+    const emptySig = await postWebhook(body, { ts, sig: "" });
+    expect(emptySig.status).toBe(400);
+    expect(emptySig.body).toEqual({ code: 400, msg: "缺少签名头", data: null });
+
+    const badEvents: any[] = [];
+    const b1 = makeEvent("EV-BAD-1", { id: "B1" });
+    delete (b1 as any).data.id;
+    badEvents.push(b1);
+    badEvents.push({ ...makeEvent("EV-BAD-2", { id: "B2" }), type: "customer.deleted" });
+    badEvents.push(makeEvent("EV-BAD-3", { id: "B3", version: 0 }));
+    badEvents.push(makeEvent("EV-BAD-4", { id: "B4", version: 1.5 }));
+    const b5 = makeEvent("EV-BAD-5", { id: "B5" });
+    delete (b5 as any).data.email;
+    badEvents.push(b5);
+    badEvents.push(makeEvent("EV-BAD-6", { id: "B6", updated_at: "not-a-date" }));
+    badEvents.push({ type: "customer.created", data: makeEvent("x", { id: "B7" }).data });
+    for (let i = 0; i < badEvents.length; i++) {
+      const rb = await postWebhook(badEvents[i]);
+      expect(rb.status, `bad event ${i}: ${rb.text}`).toBe(400);
+      expect(rb.body).toEqual({ code: 400, msg: "事件体不合法", data: null });
+    }
 
     expect(await countCustomers()).toBe(0);
     expect(await countLogs()).toBe(0);

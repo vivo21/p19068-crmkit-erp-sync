@@ -75,6 +75,43 @@ describe("增量同步：游标分页、断点续拉与空增量", () => {
       }
     }
     expect(mismatch, "库内 3,000 行逐字段应与源数据一致").toBe(0);
+
+    // §3.3 本服务查询契约：GET /api/customers 默认分页、排序、pageSize 上限与字段集
+    const expPage = async (limit: number, offset: number) =>
+      (
+        await q(
+          "SELECT customer_id FROM customers ORDER BY updated_at DESC, customer_id ASC LIMIT $1 OFFSET $2",
+          [limit, offset]
+        )
+      ).rows.map((x: any) => x.customer_id);
+
+    const c1 = await appGet("/api/customers");
+    expect(c1.status, c1.text).toBe(200);
+    expect(c1.body.code).toBe(0);
+    expect(c1.body.data.total).toBe(3000);
+    expect(c1.body.data.page).toBe(1);
+    expect(c1.body.data.pageSize).toBe(20);
+    expect(c1.body.data.items.length).toBe(20);
+    expect(c1.body.data.items.map((x: any) => x.customer_id)).toEqual(await expPage(20, 0));
+    for (const it of c1.body.data.items) {
+      expect(Object.keys(it).sort()).toEqual(
+        ["customer_id", "email", "name", "phone", "status", "tier", "updated_at", "version"].sort()
+      );
+    }
+    const c2 = (await appGet("/api/customers?page=2&pageSize=50")).body.data;
+    expect(c2.page).toBe(2);
+    expect(c2.pageSize).toBe(50);
+    expect(c2.items.map((x: any) => x.customer_id)).toEqual(await expPage(50, 50));
+    const cCap = (await appGet("/api/customers?pageSize=500")).body.data;
+    expect(cCap.pageSize).toBe(100);
+    expect(cCap.items.length).toBe(100);
+
+    const stView = (await appGet("/api/status")).body.data;
+    expect(stView.customer_count).toBe(3000);
+    expect(stView.event_count).toBe(0);
+    expect(stView.skipped_count).toBe(0);
+    expect(stView.conflict_count).toBe(0);
+    expect(stView.failed_count).toBe(stView.skipped_count + stView.conflict_count);
   });
 
   it("s2 末页无 next_cursor 即停：满页末页（100 条）不得多发一次空请求", async () => {
