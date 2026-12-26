@@ -3,6 +3,7 @@
 // 冲突夹具来自 fixtures/erp_events.json（120 对，SEED=20261225）。
 import { describe, expect, it } from "vitest";
 import {
+  appGet,
   FIXTURES,
   makeEvent,
   postWebhook,
@@ -104,6 +105,39 @@ describe("事件幂等：重推、冲突与并发", () => {
       expect(row.version).toBe(pair.base.data.version);
       expect(new Date(row.updated_at).toISOString()).toBe(pair.base.data.updated_at);
     }
+
+    // §3.3 冲突列表契约：GET /api/conflicts 默认分页、id DESC 排序、字段集与 pageSize 上限
+    const cf1 = await appGet("/api/conflicts");
+    expect(cf1.status, cf1.text).toBe(200);
+    expect(cf1.body.code).toBe(0);
+    expect(cf1.body.data.total).toBe(120);
+    expect(cf1.body.data.page).toBe(1);
+    expect(cf1.body.data.pageSize).toBe(10);
+    expect(cf1.body.data.items.length).toBe(10);
+    for (const it of cf1.body.data.items) {
+      expect(Object.keys(it).sort()).toEqual(["created_at", "event_id", "id", "reason"]);
+      expect(it.reason).toBe("payload_mismatch");
+    }
+    const expConf = async (limit: number, offset: number) =>
+      (await q("SELECT id, event_id FROM event_conflicts ORDER BY id DESC LIMIT $1 OFFSET $2", [limit, offset])).rows;
+    expect(cf1.body.data.items.map((x: any) => x.event_id)).toEqual(
+      (await expConf(10, 0)).map((r: any) => r.event_id)
+    );
+    const cf2 = (await appGet("/api/conflicts?page=2&pageSize=10")).body.data;
+    expect(cf2.page).toBe(2);
+    expect(cf2.items.map((x: any) => x.event_id)).toEqual(
+      (await expConf(10, 10)).map((r: any) => r.event_id)
+    );
+    const cfCap = (await appGet("/api/conflicts?pageSize=500")).body.data;
+    expect(cfCap.pageSize).toBe(100);
+    expect(cfCap.items.length).toBe(100);
+
+    const stView = await appGet("/api/status");
+    const sd = stView.body.data;
+    expect(sd.customer_count).toBe(120);
+    expect(sd.conflict_count).toBe(120);
+    expect(sd.skipped_count).toBe(0);
+    expect(sd.failed_count).toBe(120);
   });
 
   it("i4 新增与更新同键只生效一次：created v1→updated v2 只有一行，重推只增 duplicate", async () => {
