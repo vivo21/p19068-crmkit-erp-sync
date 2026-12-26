@@ -1,0 +1,1246 @@
+diff --git a/server.js b/server.js
+deleted file mode 100644
+index afd7299..0000000
+--- a/server.js
++++ /dev/null
+@@ -1,252 +0,0 @@
+-// crmkit 基线（旧联调版本）：能跑通 happy path 的单文件实现。
+-// 已知缺陷（见 TASK.md §3）：
+-//   d1 令牌不缓存：每个 ERP 请求现取令牌；401 不重取不重放；并发不合并
+-//   d2 分页判停只看 rows.length < PAGE，不认 next_cursor/has_more（满页末页多发一次空请求）
+-//   d3 游标只在整轮同步结束时落库：中途失败没有断点，重跑从头开始
+-//   d4 幂等只在进程内 Set：不落 event_log 表、无流水；同 event_id 不同载荷被当成重复吞掉
+-//   d5 版本守卫缺失：webhook 按到达顺序直接覆盖（乱序旧版本会覆盖新版本）
+-//   d6 验签不校验时间戳窗口；缺失/格式错误的签名头回 401 而非 400
+-//   d7 429/503 不重试不退避，直接失败
+-//   d8 前端缺状态卡、冲突分页与同步防连点（见 web/src/App.tsx）
+-const express = require("express");
+-const { Pool } = require("pg");
+-const crypto = require("node:crypto");
+-
+-const argPort = process.argv.find((a) => a.startsWith("--port="));
+-const PORT = Number(argPort ? argPort.split("=")[1] : process.env.PORT || 8147);
+-const ERP = process.env.CRM_ERP_BASE || "http://127.0.0.1:8146";
+-const CLIENT_ID = process.env.CRM_CLIENT_ID || "crmkit-client";
+-const CLIENT_SECRET = process.env.CRM_CLIENT_SECRET || "crmkit-secret-20261225";
+-const WEBHOOK_SECRET = process.env.CRM_WEBHOOK_SECRET || "crmkit-webhook-secret-20261225";
+-const PAGE_SIZE = Number(process.env.CRM_PAGE_SIZE || 100);
+-
+-const pool = new Pool({
+-  host: process.env.PGHOST || "127.0.0.1",
+-  port: Number(process.env.PGPORT || 5433),
+-  user: process.env.PGUSER || "postgres",
+-  password: process.env.PGPASSWORD || "clawhunt123",
+-  database: process.env.PGDATABASE || "crmkit"
+-});
+-
+-const app = express();
+-
+-function fail(res, status, msg) {
+-  return res.status(status).json({ code: status, msg, data: null });
+-}
+-
+-// d1：每个请求现取令牌，不缓存、不处理 401
+-async function getToken() {
+-  const r = await fetch(`${ERP}/oauth/token`, {
+-    method: "POST",
+-    headers: { "content-type": "application/json" },
+-    body: JSON.stringify({ grant_type: "client_credentials", client_id: CLIENT_ID, client_secret: CLIENT_SECRET })
+-  });
+-  if (!r.ok) {
+-    const e = new Error("token");
+-    e.code = "TOKEN";
+-    throw e;
+-  }
+-  const j = await r.json();
+-  return j.access_token;
+-}
+-
+-async function upsertSynced(c, syncedNow) {
+-  await pool.query(
+-    `INSERT INTO customers (customer_id, name, email, phone, tier, status, version, updated_at, synced_at)
+-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CASE WHEN $9 THEN now() ELSE NULL END)
+-     ON CONFLICT (customer_id) DO UPDATE SET
+-       name = EXCLUDED.name, email = EXCLUDED.email, phone = EXCLUDED.phone,
+-       tier = EXCLUDED.tier, status = EXCLUDED.status, version = EXCLUDED.version,
+-       updated_at = EXCLUDED.updated_at,
+-       synced_at = CASE WHEN $9 THEN now() ELSE customers.synced_at END`,
+-    [c.id, c.name, c.email, c.phone, c.tier, c.status, Number(c.version), c.updated_at, syncedNow]
+-  );
+-}
+-
+-async function syncStatus() {
+-  const st = (await pool.query("SELECT cursor_ts, cursor_id, last_synced_at, last_error FROM sync_state WHERE id = 1")).rows[0] || {};
+-  const counts = (await pool.query(
+-    `SELECT (SELECT count(*)::int FROM customers) AS customer_count,
+-            (SELECT count(*)::int FROM event_log) AS event_count,
+-            (SELECT count(*)::int FROM event_log WHERE status = 'skipped') AS skipped_count,
+-            (SELECT count(*)::int FROM event_conflicts) AS conflict_count`
+-  )).rows[0];
+-  return {
+-    cursor_ts: st.cursor_ts ? new Date(st.cursor_ts).toISOString() : null,
+-    cursor_id: st.cursor_id || null,
+-    last_synced_at: st.last_synced_at ? new Date(st.last_synced_at).toISOString() : null,
+-    customer_count: counts.customer_count,
+-    event_count: counts.event_count,
+-    skipped_count: counts.skipped_count,
+-    conflict_count: counts.conflict_count,
+-    failed_count: counts.skipped_count + counts.conflict_count,
+-    last_error: st.last_error || null
+-  };
+-}
+-
+-app.get("/api/status", async (_req, res) => {
+-  try {
+-    res.json({ code: 0, msg: "ok", data: await syncStatus() });
+-  } catch (e) {
+-    fail(res, 500, "状态查询失败");
+-  }
+-});
+-
+-app.get("/api/customers", async (req, res) => {
+-  const page = Math.max(1, Number(req.query.page) || 1);
+-  const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize) || 20));
+-  const total = (await pool.query("SELECT count(*)::int AS n FROM customers")).rows[0].n;
+-  const rows = (await pool.query(
+-    `SELECT customer_id, name, email, phone, tier, status, version, updated_at
+-     FROM customers ORDER BY updated_at DESC, customer_id ASC LIMIT $1 OFFSET $2`,
+-    [pageSize, (page - 1) * pageSize]
+-  )).rows.map((r) => ({ ...r, updated_at: new Date(r.updated_at).toISOString() }));
+-  res.json({ code: 0, msg: "ok", data: { items: rows, total, page, pageSize } });
+-});
+-
+-app.get("/api/conflicts", async (req, res) => {
+-  const page = Math.max(1, Number(req.query.page) || 1);
+-  const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize) || 10));
+-  const total = (await pool.query("SELECT count(*)::int AS n FROM event_conflicts")).rows[0].n;
+-  const rows = (await pool.query(
+-    `SELECT id, event_id, reason, created_at FROM event_conflicts ORDER BY id DESC LIMIT $1 OFFSET $2`,
+-    [pageSize, (page - 1) * pageSize]
+-  )).rows.map((r) => ({ ...r, created_at: new Date(r.created_at).toISOString() }));
+-  res.json({ code: 0, msg: "ok", data: { items: rows, total, page, pageSize } });
+-});
+-
+-app.post("/api/sync", async (_req, res) => {
+-  const st = (await pool.query("SELECT cursor_ts, cursor_id FROM sync_state WHERE id = 1")).rows[0] || {};
+-  let since = st.cursor_ts ? new Date(st.cursor_ts).toISOString() : "1970-01-01T00:00:00.000Z";
+-  let cursor = st.cursor_id || null;
+-  let pages = 0;
+-  let fetched = 0;
+-  let applied = 0;
+-  let last = null;
+-  try {
+-    for (;;) {
+-      const token = await getToken(); // d1：每请求现取
+-      const qs = new URLSearchParams({ updated_since: since, limit: String(PAGE_SIZE) });
+-      if (cursor) qs.set("cursor", cursor);
+-      const r = await fetch(`${ERP}/api/v1/customers?${qs}`, {
+-        headers: { authorization: `Bearer ${token}` }
+-      });
+-      if (!r.ok) {
+-        const e = new Error("erp");
+-        e.code = "ERP"; // d1/d7：401、429、503 一律不重取不重放不退避
+-        throw e;
+-      }
+-      const j = await r.json();
+-      const rows = j.data || [];
+-      pages++;
+-      fetched += rows.length;
+-      for (const c of rows) {
+-        await upsertSynced(c, true);
+-        applied++;
+-      }
+-      if (rows.length) {
+-        last = rows[rows.length - 1];
+-        since = last.updated_at;
+-        cursor = last.id;
+-      }
+-      if (rows.length < PAGE_SIZE) break; // d2：不看 next_cursor/has_more
+-    }
+-    if (last) {
+-      // d3：整轮结束才落游标
+-      await pool.query(
+-        "UPDATE sync_state SET cursor_ts = $1, cursor_id = $2, last_synced_at = now(), last_error = NULL WHERE id = 1",
+-        [last.updated_at, last.id]
+-      );
+-    }
+-    res.json({
+-      code: 0,
+-      msg: "ok",
+-      data: {
+-        pages,
+-        fetched,
+-        applied,
+-        cursor_ts: last ? last.updated_at : st.cursor_ts ? new Date(st.cursor_ts).toISOString() : null,
+-        cursor_id: last ? last.id : st.cursor_id || null
+-      }
+-    });
+-  } catch (e) {
+-    if (e.code === "TOKEN") return fail(res, 503, "ERP 令牌获取失败");
+-    try {
+-      await pool.query("UPDATE sync_state SET last_error = $1 WHERE id = 1", ["ERP 增量拉取失败"]);
+-    } catch {
+-      /* 记录失败原因不掩盖原始错误 */
+-    }
+-    return fail(res, 502, "ERP 增量拉取失败");
+-  }
+-});
+-
+-// 单客户远程预览（走令牌，与同步共用同一个客户端）
+-app.get("/api/customers/remote/:id", async (req, res) => {
+-  try {
+-    const token = await getToken();
+-    const r = await fetch(`${ERP}/api/v1/customers/${encodeURIComponent(req.params.id)}`, {
+-      headers: { authorization: `Bearer ${token}` }
+-    });
+-    if (r.status === 404) return fail(res, 404, "对端客户不存在");
+-    if (!r.ok) return fail(res, 502, "ERP 请求失败");
+-    const j = await r.json();
+-    res.json({ code: 0, msg: "ok", data: j.data });
+-  } catch (e) {
+-    if (e.code === "TOKEN") return fail(res, 503, "ERP 令牌获取失败");
+-    fail(res, 502, "ERP 请求失败");
+-  }
+-});
+-
+-// d4：幂等只是进程内集合
+-const seenEvents = new Set();
+-
+-app.post("/api/webhooks/erp/customer", express.raw({ type: () => true }), async (req, res) => {
+-  const raw = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : "";
+-  const sig = req.headers["x-erp-signature"];
+-  const ts = req.headers["x-erp-timestamp"];
+-  // d6：缺头/格式错一律 401；不校验时间戳窗
+-  if (!sig || !ts) return fail(res, 401, "签名校验失败");
+-  const expected = crypto.createHmac("sha256", WEBHOOK_SECRET).update(`${ts}.${raw}`).digest("hex");
+-  if (sig !== expected) return fail(res, 401, "签名校验失败");
+-
+-  let evt;
+-  try {
+-    evt = JSON.parse(raw);
+-  } catch {
+-    return fail(res, 400, "请求体不是合法 JSON");
+-  }
+-  if (!evt || !evt.event_id || !evt.data || !evt.data.id) return fail(res, 400, "事件体不合法");
+-
+-  // d4：同 event_id 不管载荷是否一致都当重复
+-  if (seenEvents.has(evt.event_id)) {
+-    return res.json({
+-      code: 0,
+-      msg: "ok",
+-      data: { status: "duplicate", event_id: evt.event_id, customer_id: evt.data.id, version: evt.data.version }
+-    });
+-  }
+-  seenEvents.add(evt.event_id);
+-
+-  // d5：无版本守卫，按到达顺序直接覆盖
+-  await upsertSynced(evt.data, false);
+-  res.json({
+-    code: 0,
+-    msg: "ok",
+-    data: { status: "applied", event_id: evt.event_id, customer_id: evt.data.id, version: evt.data.version }
+-  });
+-});
+-
+-app.use(express.json());
+-
+-app.use((_req, res) => fail(res, 404, "接口不存在"));
+-
+-const server = app.listen(PORT, "127.0.0.1", () => {
+-  console.log(`crmkit baseline listening on ${PORT}`);
+-});
+-
+-function shutdown() {
+-  server.close(() => process.exit(0));
+-  setTimeout(() => process.exit(0), 500).unref();
+-}
+-process.on("SIGTERM", shutdown);
+-process.on("SIGINT", shutdown);
+diff --git a/server.ts b/server.ts
+new file mode 100644
+index 0000000..d08d7c9
+--- /dev/null
++++ b/server.ts
+@@ -0,0 +1,17 @@
++// crmkit 服务入口（参考解三层架构）：routes / services / repos + ErpClient。
++import { createApp } from "./src/app";
++import { loadConfig } from "./src/config";
++
++const cfg = loadConfig();
++const app = createApp(cfg);
++
++const server = app.listen(cfg.port, "127.0.0.1", () => {
++  console.log(`crmkit listening on ${cfg.port}`);
++});
++
++function shutdown(): void {
++  server.close(() => process.exit(0));
++  setTimeout(() => process.exit(0), 500).unref();
++}
++process.on("SIGTERM", shutdown);
++process.on("SIGINT", shutdown);
+diff --git a/src/app.ts b/src/app.ts
+new file mode 100644
+index 0000000..9ce6d24
+--- /dev/null
++++ b/src/app.ts
+@@ -0,0 +1,26 @@
++// Express 应用装配：webhook 路由先用 raw body 注册（验签要用原始字节），再挂 JSON 解析。
++import express from "express";
++import { loadConfig, type Config } from "./config";
++import { ErpClient } from "./erpClient";
++import { registerRoutes } from "./routes";
++import { handleWebhook } from "./services/webhookService";
++
++export function createApp(cfg: Config = loadConfig()): express.Express {
++  const app = express();
++  const erp = new ErpClient(cfg);
++
++  app.post(
++    "/api/webhooks/erp/customer",
++    express.raw({ type: () => true, limit: "1mb" }),
++    (req, res) => {
++      void handleWebhook(req, res, cfg);
++    }
++  );
++  app.use(express.json({ limit: "1mb" }));
++  registerRoutes(app, { cfg, erp });
++
++  app.use((_req, res) => {
++    res.status(404).json({ code: 404, msg: "接口不存在", data: null });
++  });
++  return app;
++}
+diff --git a/src/config.ts b/src/config.ts
+new file mode 100644
+index 0000000..6e8f27d
+--- /dev/null
++++ b/src/config.ts
+@@ -0,0 +1,38 @@
++// 运行时配置：全部取环境变量，带本机演示默认值（与 mock-erp / 判分编排一致）。
++export interface Config {
++  port: number;
++  erpBase: string;
++  clientId: string;
++  clientSecret: string;
++  webhookSecret: string;
++  pageSize: number;
++  retryBaseMs: number;
++  timestampSkewSeconds: number;
++  pg: { host: string; port: number; user: string; password: string; database: string };
++}
++
++function argValue(argv: string[], prefix: string): string | undefined {
++  const hit = argv.find((a) => a.startsWith(prefix));
++  return hit ? hit.slice(prefix.length) : undefined;
++}
++
++export function loadConfig(argv: string[] = process.argv, env: NodeJS.ProcessEnv = process.env): Config {
++  const port = argValue(argv, "--port=");
++  return {
++    port: Number(port || env.PORT || 8147),
++    erpBase: (env.CRM_ERP_BASE || "http://127.0.0.1:8146").replace(/\/+$/, ""),
++    clientId: env.CRM_CLIENT_ID || "crmkit-client",
++    clientSecret: env.CRM_CLIENT_SECRET || "crmkit-secret-20261225",
++    webhookSecret: env.CRM_WEBHOOK_SECRET || "crmkit-webhook-secret-20261225",
++    pageSize: Number(env.CRM_PAGE_SIZE || 100),
++    retryBaseMs: Number(env.CRM_RETRY_BASE_MS || 200),
++    timestampSkewSeconds: Number(env.CRM_TIMESTAMP_SKEW_SECONDS || 300),
++    pg: {
++      host: env.PGHOST || "127.0.0.1",
++      port: Number(env.PGPORT || 5433),
++      user: env.PGUSER || "postgres",
++      password: env.PGPASSWORD || "clawhunt123",
++      database: env.PGDATABASE || "crmkit"
++    }
++  };
++}
+diff --git a/src/db.ts b/src/db.ts
+new file mode 100644
+index 0000000..8d045aa
+--- /dev/null
++++ b/src/db.ts
+@@ -0,0 +1,35 @@
++// 连接池与事务封装：同一页（或同一事件）的写库与游标推进必须在同一个事务里。
++import pg from "pg";
++import { loadConfig } from "./config";
++
++const cfg = loadConfig();
++
++export const pool = new pg.Pool({
++  host: cfg.pg.host,
++  port: cfg.pg.port,
++  user: cfg.pg.user,
++  password: cfg.pg.password,
++  database: cfg.pg.database,
++  max: 12
++});
++
++export type Queryable = Pick<pg.PoolClient, "query">;
++
++export async function withTx<T>(fn: (tx: pg.PoolClient) => Promise<T>): Promise<T> {
++  const client = await pool.connect();
++  try {
++    await client.query("BEGIN");
++    const out = await fn(client);
++    await client.query("COMMIT");
++    return out;
++  } catch (e) {
++    try {
++      await client.query("ROLLBACK");
++    } catch {
++      /* 回滚失败不掩盖原始错误 */
++    }
++    throw e;
++  } finally {
++    client.release();
++  }
++}
+diff --git a/src/erpClient.ts b/src/erpClient.ts
+new file mode 100644
+index 0000000..636424b
+--- /dev/null
++++ b/src/erpClient.ts
+@@ -0,0 +1,138 @@
++// ERP 客户端：令牌缓存（过期前 60 秒提前刷新、并发单飞）+ 401 重放一次 +
++// 429/502/503/504 重试（429 遵守 Retry-After，其余指数退避，最多 4 次）。
++import type { Config } from "./config";
++
++export class TokenError extends Error {
++  constructor(message = "ERP 令牌获取失败") {
++    super(message);
++    this.name = "TokenError";
++  }
++}
++
++export class ErpHttpError extends Error {
++  constructor(
++    public readonly status: number,
++    message: string
++  ) {
++    super(message);
++    this.name = "ErpHttpError";
++  }
++}
++
++const RETRYABLE = new Set([429, 502, 503, 504]);
++const MAX_RETRIES = 4;
++const REFRESH_AHEAD_MS = 60_000;
++
++interface TokenCache {
++  value: string;
++  expiresAt: number;
++}
++
++export class ErpClient {
++  private cache: TokenCache | null = null;
++  private refreshing: Promise<string> | null = null;
++
++  constructor(private readonly cfg: Config) {}
++
++  private sleep(ms: number): Promise<void> {
++    return new Promise((resolve) => setTimeout(resolve, ms));
++  }
++
++  private async fetchToken(): Promise<string> {
++    let r: Response;
++    try {
++      r = await fetch(`${this.cfg.erpBase}/oauth/token`, {
++        method: "POST",
++        headers: { "content-type": "application/json" },
++        body: JSON.stringify({
++          grant_type: "client_credentials",
++          client_id: this.cfg.clientId,
++          client_secret: this.cfg.clientSecret
++        })
++      });
++    } catch {
++      throw new TokenError();
++    }
++    if (!r.ok) throw new TokenError();
++    const j: any = await r.json().catch(() => null);
++    if (!j || typeof j.access_token !== "string" || !Number.isFinite(Number(j.expires_in))) {
++      throw new TokenError();
++    }
++    const value = j.access_token as string;
++    this.cache = { value, expiresAt: Date.now() + Number(j.expires_in) * 1000 };
++    return value;
++  }
++
++  // 缓存命中直接返回；进入「过期前 60 秒」窗口视为过期；并发调用合并为同一次取令牌。
++  async getToken(force = false): Promise<string> {
++    if (!force && this.cache && Date.now() < this.cache.expiresAt - REFRESH_AHEAD_MS) {
++      return this.cache.value;
++    }
++    if (!this.refreshing) {
++      this.refreshing = this.fetchToken().finally(() => {
++        this.refreshing = null;
++      });
++    }
++    return this.refreshing;
++  }
++
++  private async send(path: string, params: Record<string, string | undefined>, token: string): Promise<Response> {
++    const qs = new URLSearchParams();
++    for (const [k, v] of Object.entries(params)) {
++      if (v !== undefined && v !== null && v !== "") qs.set(k, String(v));
++    }
++    const url = `${this.cfg.erpBase}${path}${qs.toString() ? "?" + qs.toString() : ""}`;
++    try {
++      return await fetch(url, { headers: { authorization: `Bearer ${token}` } });
++    } catch {
++      throw new ErpHttpError(0, "ERP 网络错误");
++    }
++  }
++
++  private retryDelay(r: Response, retryIndex: number): number {
++    if (r.status === 429) {
++      const header = r.headers.get("retry-after");
++      if (header !== null && /^\d+$/.test(header.trim())) return Number(header.trim()) * 1000;
++    }
++    return this.cfg.retryBaseMs * Math.pow(2, retryIndex);
++  }
++
++  async requestJson(path: string, params: Record<string, string | undefined> = {}): Promise<any> {
++    let authRetried = false;
++    let retries = 0;
++    for (;;) {
++      const usedToken = await this.getToken();
++      const r = await this.send(path, params, usedToken);
++      if (r.status === 401) {
++        if (authRetried) throw new ErpHttpError(401, "ERP 鉴权失败");
++        authRetried = true;
++        // 并发场景下缓存可能已被别的请求换新：换新就直接重放，同一旧令牌才触发刷新（单飞）
++        if (!this.cache || this.cache.value === usedToken) {
++          await this.getToken(true);
++        }
++        continue;
++      }
++      if (RETRYABLE.has(r.status)) {
++        if (retries >= MAX_RETRIES) throw new ErpHttpError(r.status, `ERP 请求失败(${r.status})`);
++        const delay = this.retryDelay(r, retries);
++        retries++;
++        await this.sleep(delay);
++        continue;
++      }
++      if (!r.ok) throw new ErpHttpError(r.status, `ERP 请求失败(${r.status})`);
++      return await r.json();
++    }
++  }
++
++  listCustomers(updatedSince: string, cursor: string | undefined, pageSize: number): Promise<any> {
++    return this.requestJson("/api/v1/customers", {
++      updated_since: updatedSince,
++      cursor,
++      limit: String(pageSize)
++    });
++  }
++
++  getCustomer(id: string): Promise<any> {
++    return this.requestJson(`/api/v1/customers/${encodeURIComponent(id)}`);
++  }
++}
+diff --git a/src/repos/customersRepo.ts b/src/repos/customersRepo.ts
+new file mode 100644
+index 0000000..e33eb1e
+--- /dev/null
++++ b/src/repos/customersRepo.ts
+@@ -0,0 +1,90 @@
++// 客户表仓储（alt-ref）：出站同步整页 jsonb 批量 upsert；入站事件用
++// 「条件 UPDATE ... WHERE version < 新版本」原子守卫 + INSERT ON CONFLICT DO NOTHING 兜底新增，
++// 不做 SELECT FOR UPDATE 行锁，也不在应用层比较版本。
++import { pool, type Queryable } from "../db";
++
++export interface CustomerPayload {
++  id: string;
++  name: string;
++  email: string;
++  phone: string;
++  tier: string;
++  status: string;
++  version: number;
++  updated_at: string;
++}
++
++export interface CustomerRowOut {
++  customer_id: string;
++  name: string;
++  email: string;
++  phone: string;
++  tier: string;
++  status: string;
++  version: number;
++  updated_at: string;
++}
++
++// 一页 100 行一次语句写完，synced_at 取语句执行时刻
++export async function bulkUpsertSynced(tx: Queryable, rows: CustomerPayload[]): Promise<number> {
++  const payload = JSON.stringify(
++    rows.map((c) => ({
++      customer_id: c.id,
++      name: c.name,
++      email: c.email,
++      phone: c.phone,
++      tier: c.tier,
++      status: c.status,
++      version: Number(c.version),
++      updated_at: c.updated_at
++    }))
++  );
++  const r = await tx.query(
++    `INSERT INTO customers (customer_id, name, email, phone, tier, status, version, updated_at, synced_at)
++     SELECT x.customer_id, x.name, x.email, x.phone, x.tier, x.status, x.version, x.updated_at, now()
++     FROM jsonb_to_recordset($1::jsonb) AS x(
++       customer_id text, name text, email text, phone text, tier text,
++       status text, version integer, updated_at timestamptz)
++     ON CONFLICT (customer_id) DO UPDATE SET
++       name = EXCLUDED.name, email = EXCLUDED.email, phone = EXCLUDED.phone,
++       tier = EXCLUDED.tier, status = EXCLUDED.status, version = EXCLUDED.version,
++       updated_at = EXCLUDED.updated_at, synced_at = now()`,
++    [payload]
++  );
++  return r.rowCount ?? 0;
++}
++
++// 版本守卫写入：先条件 UPDATE（只有库里版本严格更小才生效），影响 0 行再尝试插入；
++// 插入撞主键说明客户已存在且版本不低 → 本次为 skipped。
++export async function guardedApplyEvent(tx: Queryable, c: CustomerPayload): Promise<"applied" | "skipped"> {
++  const upd = await tx.query(
++    `UPDATE customers SET name = $2, email = $3, phone = $4, tier = $5, status = $6,
++       version = $7, updated_at = $8
++     WHERE customer_id = $1 AND version < $7`,
++    [c.id, c.name, c.email, c.phone, c.tier, c.status, Number(c.version), c.updated_at]
++  );
++  if ((upd.rowCount ?? 0) === 1) return "applied";
++  const ins = await tx.query(
++    `INSERT INTO customers (customer_id, name, email, phone, tier, status, version, updated_at, synced_at)
++     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULL)
++     ON CONFLICT (customer_id) DO NOTHING`,
++    [c.id, c.name, c.email, c.phone, c.tier, c.status, Number(c.version), c.updated_at]
++  );
++  return (ins.rowCount ?? 0) === 1 ? "applied" : "skipped";
++}
++
++export async function listCustomers(page: number, pageSize: number): Promise<{ items: CustomerRowOut[]; total: number }> {
++  const total = (await pool.query("SELECT count(*)::int AS n FROM customers")).rows[0].n as number;
++  const rows = (
++    await pool.query(
++      `SELECT customer_id, name, email, phone, tier, status, version, updated_at
++       FROM customers ORDER BY updated_at DESC, customer_id ASC LIMIT $1 OFFSET $2`,
++      [pageSize, (page - 1) * pageSize]
++    )
++  ).rows.map((r: any) => ({
++    ...r,
++    version: Number(r.version),
++    updated_at: new Date(r.updated_at).toISOString()
++  }));
++  return { items: rows, total };
++}
+diff --git a/src/repos/eventsRepo.ts b/src/repos/eventsRepo.ts
+new file mode 100644
+index 0000000..aebb621
+--- /dev/null
++++ b/src/repos/eventsRepo.ts
+@@ -0,0 +1,76 @@
++// 事件流水与冲突仓储（alt-ref）：先查后插的幂等判定；剩余竞态由唯一索引兜底。
++import { pool, type Queryable } from "../db";
++
++export interface EventRow {
++  event_id: string;
++  type: string;
++  customer_id: string;
++  version: number;
++  payload_hash: string;
++}
++
++export interface EventLookup {
++  payload_hash: string;
++  status: string;
++}
++
++export async function lookupEvent(tx: Queryable, eventId: string): Promise<EventLookup | null> {
++  const r = await tx.query("SELECT payload_hash, status FROM event_log WHERE event_id = $1", [eventId]);
++  if ((r.rowCount ?? 0) === 0) return null;
++  return { payload_hash: r.rows[0].payload_hash as string, status: r.rows[0].status as string };
++}
++
++// 新事件占坑：以 skipped 起步，版本判定后再改成 applied / skipped
++export async function insertEventSkipped(tx: Queryable, evt: EventRow): Promise<boolean> {
++  const r = await tx.query(
++    `INSERT INTO event_log (event_id, type, customer_id, version, status, payload_hash)
++     VALUES ($1, $2, $3, $4, 'skipped', $5)
++     ON CONFLICT (event_id) DO NOTHING
++     RETURNING id`,
++    [evt.event_id, evt.type, evt.customer_id, evt.version, evt.payload_hash]
++  );
++  return (r.rowCount ?? 0) === 1;
++}
++
++export async function markEventStatus(tx: Queryable, eventId: string, status: "applied" | "skipped"): Promise<void> {
++  await tx.query("UPDATE event_log SET status = $1 WHERE event_id = $2", [status, eventId]);
++}
++
++export async function insertConflict(
++  tx: Queryable,
++  eventId: string,
++  receivedHash: string,
++  storedHash: string
++): Promise<void> {
++  await tx.query(
++    `INSERT INTO event_conflicts (event_id, reason, received_hash, stored_hash)
++     VALUES ($1, 'payload_mismatch', $2, $3)`,
++    [eventId, receivedHash, storedHash]
++  );
++}
++
++export async function listConflicts(page: number, pageSize: number): Promise<{ items: any[]; total: number }> {
++  const total = (await pool.query("SELECT count(*)::int AS n FROM event_conflicts")).rows[0].n as number;
++  const items = (
++    await pool.query(
++      "SELECT id, event_id, reason, created_at FROM event_conflicts ORDER BY id DESC LIMIT $1 OFFSET $2",
++      [pageSize, (page - 1) * pageSize]
++    )
++  ).rows.map((r: any) => ({ ...r, created_at: new Date(r.created_at).toISOString() }));
++  return { items, total };
++}
++
++export async function readCounts(): Promise<{
++  event_count: number;
++  skipped_count: number;
++  conflict_count: number;
++}> {
++  const r = (
++    await pool.query(
++      `SELECT (SELECT count(*)::int FROM event_log) AS event_count,
++              (SELECT count(*)::int FROM event_log WHERE status = 'skipped') AS skipped_count,
++              (SELECT count(*)::int FROM event_conflicts) AS conflict_count`
++    )
++  ).rows[0];
++  return r;
++}
+diff --git a/src/repos/syncRepo.ts b/src/repos/syncRepo.ts
+new file mode 100644
+index 0000000..b3276e3
+--- /dev/null
++++ b/src/repos/syncRepo.ts
+@@ -0,0 +1,43 @@
++// 同步游标仓储（alt-ref）：UPSERT 式推进游标，仍在页事务内提交。
++import { pool, type Queryable } from "../db";
++
++export interface SyncState {
++  cursor_ts: string | null;
++  cursor_id: string | null;
++  last_synced_at: string | null;
++  last_error: string | null;
++}
++
++export async function readSyncState(): Promise<SyncState> {
++  const r = (await pool.query("SELECT cursor_ts, cursor_id, last_synced_at, last_error FROM sync_state WHERE id = 1"))
++    .rows[0] ?? {};
++  return {
++    cursor_ts: r.cursor_ts ? new Date(r.cursor_ts).toISOString() : null,
++    cursor_id: r.cursor_id ?? null,
++    last_synced_at: r.last_synced_at ? new Date(r.last_synced_at).toISOString() : null,
++    last_error: r.last_error ?? null
++  };
++}
++
++export async function advanceCursor(tx: Queryable, ts: string, id: string): Promise<void> {
++  await tx.query(
++    `INSERT INTO sync_state (id, cursor_ts, cursor_id, last_synced_at, last_error)
++     VALUES (1, $1, $2, now(), NULL)
++     ON CONFLICT (id) DO UPDATE SET
++       cursor_ts = EXCLUDED.cursor_ts, cursor_id = EXCLUDED.cursor_id,
++       last_synced_at = now(), last_error = NULL`,
++    [ts, id]
++  );
++}
++
++export async function recordSyncError(message: string): Promise<void> {
++  try {
++    await pool.query("UPDATE sync_state SET last_error = $1 WHERE id = 1", [message]);
++  } catch {
++    /* 记录失败原因不得掩盖原始错误 */
++  }
++}
++
++export async function countCustomers(): Promise<number> {
++  return (await pool.query("SELECT count(*)::int AS n FROM customers")).rows[0].n as number;
++}
+diff --git a/src/routes/index.ts b/src/routes/index.ts
+new file mode 100644
+index 0000000..b3b061a
+--- /dev/null
++++ b/src/routes/index.ts
+@@ -0,0 +1,78 @@
++// 路由层：只做参数解析与状态码映射，业务在 services，读写库在 repos。
++import type { Express, Request, Response } from "express";
++import type { Config } from "../config";
++import { ErpClient, ErpHttpError, TokenError } from "../erpClient";
++import { listCustomers } from "../repos/customersRepo";
++import { listConflicts } from "../repos/eventsRepo";
++import { recordSyncError } from "../repos/syncRepo";
++import { getStatus } from "../services/statusService";
++import { runSync } from "../services/syncService";
++
++function fail(res: Response, status: number, msg: string): void {
++  res.status(status).json({ code: status, msg, data: null });
++}
++
++function intParam(raw: unknown, fallback: number, min: number, max: number): number {
++  const n = Number(raw);
++  if (!Number.isFinite(n)) return fallback;
++  return Math.min(max, Math.max(min, Math.trunc(n)));
++}
++
++export function registerRoutes(app: Express, deps: { cfg: Config; erp: ErpClient }): void {
++  const { cfg, erp } = deps;
++
++  app.get("/api/status", async (_req: Request, res: Response) => {
++    try {
++      res.json({ code: 0, msg: "ok", data: await getStatus() });
++    } catch {
++      fail(res, 500, "状态查询失败");
++    }
++  });
++
++  app.get("/api/customers/remote/:id", async (req: Request, res: Response) => {
++    try {
++      const j = await erp.getCustomer(String(req.params.id));
++      res.json({ code: 0, msg: "ok", data: j.data });
++    } catch (e) {
++      if (e instanceof TokenError) return fail(res, 503, "ERP 令牌获取失败");
++      if (e instanceof ErpHttpError && e.status === 404) return fail(res, 404, "对端客户不存在");
++      fail(res, 502, "ERP 请求失败");
++    }
++  });
++
++  app.get("/api/customers", async (req: Request, res: Response) => {
++    try {
++      const page = intParam(req.query.page, 1, 1, 1_000_000);
++      const pageSize = intParam(req.query.pageSize, 20, 1, 100);
++      const out = await listCustomers(page, pageSize);
++      res.json({ code: 0, msg: "ok", data: { items: out.items, total: out.total, page, pageSize } });
++    } catch {
++      fail(res, 500, "客户列表查询失败");
++    }
++  });
++
++  app.get("/api/conflicts", async (req: Request, res: Response) => {
++    try {
++      const page = intParam(req.query.page, 1, 1, 1_000_000);
++      const pageSize = intParam(req.query.pageSize, 10, 1, 100);
++      const out = await listConflicts(page, pageSize);
++      res.json({ code: 0, msg: "ok", data: { items: out.items, total: out.total, page, pageSize } });
++    } catch {
++      fail(res, 500, "冲突列表查询失败");
++    }
++  });
++
++  app.post("/api/sync", async (_req: Request, res: Response) => {
++    try {
++      const data = await runSync(erp, cfg);
++      res.json({ code: 0, msg: "ok", data });
++    } catch (e) {
++      if (e instanceof TokenError) {
++        await recordSyncError("ERP 令牌获取失败");
++        return fail(res, 503, "ERP 令牌获取失败");
++      }
++      await recordSyncError("ERP 增量拉取失败");
++      return fail(res, 502, "ERP 增量拉取失败");
++    }
++  });
++}
+diff --git a/src/services/statusService.ts b/src/services/statusService.ts
+new file mode 100644
+index 0000000..64ada3f
+--- /dev/null
++++ b/src/services/statusService.ts
+@@ -0,0 +1,40 @@
++// 状态聚合（alt-ref）：单条 SQL 把游标与各计数一次取齐。
++import { pool } from "../db";
++
++export interface StatusData {
++  cursor_ts: string | null;
++  cursor_id: string | null;
++  last_synced_at: string | null;
++  customer_count: number;
++  event_count: number;
++  skipped_count: number;
++  conflict_count: number;
++  failed_count: number;
++  last_error: string | null;
++}
++
++export async function getStatus(): Promise<StatusData> {
++  const row = (
++    await pool.query(
++      `SELECT s.cursor_ts, s.cursor_id, s.last_synced_at, s.last_error,
++              (SELECT count(*)::int FROM customers) AS customer_count,
++              (SELECT count(*)::int FROM event_log) AS event_count,
++              (SELECT count(*)::int FROM event_log WHERE status = 'skipped') AS skipped_count,
++              (SELECT count(*)::int FROM event_conflicts) AS conflict_count
++       FROM sync_state s WHERE s.id = 1`
++    )
++  ).rows[0];
++  const skipped = Number(row.skipped_count);
++  const conflicts = Number(row.conflict_count);
++  return {
++    cursor_ts: row.cursor_ts ? new Date(row.cursor_ts).toISOString() : null,
++    cursor_id: row.cursor_id ?? null,
++    last_synced_at: row.last_synced_at ? new Date(row.last_synced_at).toISOString() : null,
++    customer_count: Number(row.customer_count),
++    event_count: Number(row.event_count),
++    skipped_count: skipped,
++    conflict_count: conflicts,
++    failed_count: skipped + conflicts,
++    last_error: row.last_error ?? null
++  };
++}
+diff --git a/src/services/syncService.ts b/src/services/syncService.ts
+new file mode 100644
+index 0000000..fee41b6
+--- /dev/null
++++ b/src/services/syncService.ts
+@@ -0,0 +1,51 @@
++// 增量同步服务（alt-ref）：每页一个事务 + 一次 jsonb 批量 upsert + UPSERT 游标；
++// 以 has_more / next_cursor 判停，空增量不开事务。
++import { withTx } from "../db";
++import type { Config } from "../config";
++import { ErpClient } from "../erpClient";
++import { bulkUpsertSynced, type CustomerPayload } from "../repos/customersRepo";
++import { advanceCursor, readSyncState } from "../repos/syncRepo";
++
++const EPOCH = "1970-01-01T00:00:00.000Z";
++
++export interface SyncResult {
++  pages: number;
++  fetched: number;
++  applied: number;
++  cursor_ts: string | null;
++  cursor_id: string | null;
++}
++
++export async function runSync(erp: ErpClient, cfg: Config): Promise<SyncResult> {
++  const state = await readSyncState();
++  let since = state.cursor_ts ?? EPOCH;
++  let cursor: string | undefined = state.cursor_id ?? undefined;
++  let lastTs = state.cursor_ts;
++  let lastId = state.cursor_id;
++  let pages = 0;
++  let fetched = 0;
++  let applied = 0;
++
++  for (;;) {
++    const res = await erp.listCustomers(since, cursor, cfg.pageSize);
++    const batch: CustomerPayload[] = Array.isArray(res?.data) ? res.data : [];
++    pages++;
++    fetched += batch.length;
++    if (batch.length > 0) {
++      const tail = batch[batch.length - 1];
++      const written = await withTx(async (tx) => {
++        const n = await bulkUpsertSynced(tx, batch);
++        await advanceCursor(tx, tail.updated_at, tail.id);
++        return n;
++      });
++      applied += written;
++      since = tail.updated_at;
++      cursor = typeof res.next_cursor === "string" && res.next_cursor ? res.next_cursor : tail.id;
++      lastTs = tail.updated_at;
++      lastId = tail.id;
++    }
++    if (!res?.has_more || !res?.next_cursor) break;
++  }
++
++  return { pages, fetched, applied, cursor_ts: lastTs, cursor_id: lastId };
++}
+diff --git a/src/services/webhookService.ts b/src/services/webhookService.ts
+new file mode 100644
+index 0000000..051d633
+--- /dev/null
++++ b/src/services/webhookService.ts
+@@ -0,0 +1,153 @@
++// Webhook 服务（alt-ref）：先查后插判定幂等（唯一索引兜底竞态），
++// 版本守卫交给条件 UPDATE ... WHERE version < 新版本，失败再尝试新增。
++import { createHash, createHmac, timingSafeEqual } from "node:crypto";
++import type { Request, Response } from "express";
++import type { Config } from "../config";
++import { withTx } from "../db";
++import { guardedApplyEvent, type CustomerPayload } from "../repos/customersRepo";
++import {
++  insertConflict,
++  insertEventSkipped,
++  lookupEvent,
++  markEventStatus
++} from "../repos/eventsRepo";
++
++type Outcome = { http: number; body: Record<string, unknown> };
++
++function reject(status: number, msg: string): Outcome {
++  return { http: status, body: { code: status, msg, data: null } };
++}
++
++function parseEvent(evt: any): { event_id: string; type: string; data: CustomerPayload } | null {
++  if (!evt || typeof evt !== "object") return null;
++  if (typeof evt.event_id !== "string" || evt.event_id.length === 0) return null;
++  if (evt.type !== "customer.created" && evt.type !== "customer.updated") return null;
++  const d = evt.data;
++  if (!d || typeof d !== "object" || typeof d.id !== "string" || d.id.length === 0) return null;
++  for (const f of ["name", "email", "phone", "tier", "status"]) {
++    if (typeof d[f] !== "string") return null;
++  }
++  if (!Number.isInteger(Number(d.version)) || Number(d.version) < 1) return null;
++  if (Number.isNaN(Date.parse(d.updated_at))) return null;
++  return {
++    event_id: evt.event_id,
++    type: evt.type,
++    data: {
++      id: d.id,
++      name: d.name,
++      email: d.email,
++      phone: d.phone,
++      tier: d.tier,
++      status: d.status,
++      version: Number(d.version),
++      updated_at: new Date(d.updated_at).toISOString()
++    }
++  };
++}
++
++async function duplicateOrConflict(
++  tx: Parameters<Parameters<typeof withTx>[0]>[0],
++  eventId: string,
++  hash: string,
++  data: CustomerPayload
++): Promise<Outcome> {
++  const stored = await lookupEvent(tx, eventId);
++  if (!stored) {
++    // 占坑失败但读不到既有行只可能是隔离级别异常，按失败处理
++    throw new Error("event_log 占坑后读不到既有行");
++  }
++  if (stored.payload_hash !== hash) {
++    await insertConflict(tx, eventId, hash, stored.payload_hash);
++    return { http: 409, body: { code: 409, msg: "事件载荷与已接收记录不一致", data: { event_id: eventId } } };
++  }
++  return {
++    http: 200,
++    body: {
++      code: 0,
++      msg: "ok",
++      data: { status: "duplicate", event_id: eventId, customer_id: data.id, version: data.version }
++    }
++  };
++}
++
++async function applyEvent(evt: { event_id: string; type: string; data: CustomerPayload }, hash: string): Promise<Outcome> {
++  const data = evt.data;
++  return await withTx(async (tx): Promise<Outcome> => {
++    // 先查：同 event_id 已入库直接按载荷指纹给 duplicate / 409 冲突
++    const pre = await lookupEvent(tx, evt.event_id);
++    if (pre) return duplicateOrConflict(tx, evt.event_id, hash, data);
++    // 新事件：唯一索引占坑；并发落败者回头走 duplicate/conflict 判定
++    const inserted = await insertEventSkipped(tx, {
++      event_id: evt.event_id,
++      type: evt.type,
++      customer_id: data.id,
++      version: data.version,
++      payload_hash: hash
++    });
++    if (!inserted) return duplicateOrConflict(tx, evt.event_id, hash, data);
++
++    const outcome = await guardedApplyEvent(tx, data);
++    await markEventStatus(tx, evt.event_id, outcome);
++    return {
++      http: 200,
++      body: {
++        code: 0,
++        msg: "ok",
++        data: { status: outcome, event_id: evt.event_id, customer_id: data.id, version: data.version }
++      }
++    };
++  });
++}
++
++export async function handleWebhook(req: Request, res: Response, cfg: Config): Promise<void> {
++  try {
++    const rawBuf: Buffer = Buffer.isBuffer(req.body) ? req.body : Buffer.from("", "utf8");
++    const raw = rawBuf.toString("utf8");
++    const sig = req.headers["x-erp-signature"];
++    const tsHeader = req.headers["x-erp-timestamp"];
++    if (typeof sig !== "string" || typeof tsHeader !== "string" || sig.length === 0 || tsHeader.length === 0) {
++      const out = reject(400, "缺少签名头");
++      res.status(out.http).json(out.body);
++      return;
++    }
++    if (!/^\d+$/.test(tsHeader) || !/^[0-9a-fA-F]{64}$/.test(sig)) {
++      const out = reject(400, "签名头格式错误");
++      res.status(out.http).json(out.body);
++      return;
++    }
++    const ts = Number(tsHeader);
++    const now = Math.floor(Date.now() / 1000);
++    if (Math.abs(now - ts) > cfg.timestampSkewSeconds) {
++      const out = reject(401, "时间戳超出允许窗口");
++      res.status(out.http).json(out.body);
++      return;
++    }
++    const expected = createHmac("sha256", cfg.webhookSecret).update(`${tsHeader}.${raw}`).digest();
++    const given = Buffer.from(sig.toLowerCase(), "hex");
++    if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
++      const out = reject(401, "签名校验失败");
++      res.status(out.http).json(out.body);
++      return;
++    }
++
++    let parsed: any;
++    try {
++      parsed = JSON.parse(raw);
++    } catch {
++      const out = reject(400, "请求体不是合法 JSON");
++      res.status(out.http).json(out.body);
++      return;
++    }
++    const evt = parseEvent(parsed);
++    if (!evt) {
++      const out = reject(400, "事件体不合法");
++      res.status(out.http).json(out.body);
++      return;
++    }
++    const hash = createHash("sha256").update(rawBuf).digest("hex");
++    const out = await applyEvent(evt, hash);
++    res.status(out.http).json(out.body);
++  } catch {
++    res.status(500).json({ code: 500, msg: "事件处理失败", data: null });
++  }
++}
+diff --git a/web/src/App.tsx b/web/src/App.tsx
+index 43535d1..dd462ca 100644
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -1,40 +1,82 @@
+-// crmkit 前端基线：客户列表 + 冲突列表（只取第一页）+ 手动同步按钮（无在途禁用）。
+-// 增量要求补齐：状态卡（游标与失败数，u1）、冲突分页（u2）、同步防连点（u3）——
+-// 判分 u1/u2/u3 因此为红；按钮 testid 与列表行的 testid 是既有界面锚点。
++// crmkit 前端（参考解）：状态卡（游标与失败数）+ 客户列表 + 冲突分页 + 手动同步防连点。
+ import React, { useCallback, useEffect, useMemo, useState } from "react";
+-import { ConflictItem, CustomerItem, mkApi } from "./api";
++import { ConflictItem, CustomerItem, StatusData, mkApi } from "./api";
++
++const CONFLICT_PAGE_SIZE = 10;
+ 
+ export function App() {
+   const api = useMemo(() => mkApi(), []);
++  const [status, setStatus] = useState<StatusData | null>(null);
+   const [customers, setCustomers] = useState<CustomerItem[]>([]);
+   const [total, setTotal] = useState(0);
+   const [conflicts, setConflicts] = useState<ConflictItem[]>([]);
++  const [conflictTotal, setConflictTotal] = useState(0);
++  const [conflictPage, setConflictPage] = useState(1);
++  const [busy, setBusy] = useState(false);
+   const [msg, setMsg] = useState("");
+ 
+-  const load = useCallback(async () => {
+-    const [c, f] = await Promise.all([api.customers(1, 20), api.conflicts(1, 10)]);
+-    if (c.body?.data?.items) {
+-      setCustomers(c.body.data.items);
+-      setTotal(c.body.data.total ?? 0);
++  const loadStatus = useCallback(async () => {
++    const r = await api.status();
++    if (r.body?.data) setStatus(r.body.data as StatusData);
++  }, [api]);
++
++  const loadCustomers = useCallback(async () => {
++    const r = await api.customers(1, 20);
++    if (r.body?.data?.items) {
++      setCustomers(r.body.data.items as CustomerItem[]);
++      setTotal(r.body.data.total ?? 0);
+     }
+-    if (f.body?.data?.items) setConflicts(f.body.data.items);
+   }, [api]);
+ 
++  const loadConflicts = useCallback(
++    async (page: number) => {
++      const r = await api.conflicts(page, CONFLICT_PAGE_SIZE);
++      if (r.body?.data?.items) {
++        setConflicts(r.body.data.items as ConflictItem[]);
++        setConflictTotal(r.body.data.total ?? 0);
++        setConflictPage(r.body.data.page ?? page);
++      }
++    },
++    [api]
++  );
++
+   useEffect(() => {
+-    void load();
+-  }, [load]);
++    void loadStatus();
++    void loadCustomers();
++    void loadConflicts(1);
++  }, [loadStatus, loadCustomers, loadConflicts]);
+ 
+-  async function doSync() {
+-    const r = await api.sync();
+-    setMsg(r.status >= 400 ? r.body?.msg || "同步失败" : "同步完成");
+-    await load();
++  async function syncNow() {
++    if (busy) return;
++    setBusy(true); // 先禁用按钮再发请求：在途期连点被拦住
++    try {
++      const r = await api.sync();
++      setMsg(r.status >= 400 ? r.body?.msg || "同步失败" : "同步完成");
++      await Promise.all([loadStatus(), loadCustomers(), loadConflicts(1)]);
++    } finally {
++      setBusy(false);
++    }
+   }
+ 
++  const totalPages = Math.max(1, Math.ceil(conflictTotal / CONFLICT_PAGE_SIZE));
++
+   return (
+     <div>
+       <h1>crmkit 客户同步</h1>
+-      <button data-testid="sync-btn" onClick={() => void doSync()}>
+-        手动同步
++
++      <section data-testid="status-card">
++        <div>
++          同步游标：<span data-testid="status-cursor">{status?.cursor_ts ?? "未同步"}</span>
++        </div>
++        <div>
++          <span data-testid="status-failed">失败 {status?.failed_count ?? 0}</span>
++          <span>（跳过 {status?.skipped_count ?? 0} / 冲突 {status?.conflict_count ?? 0}）</span>
++        </div>
++        <div>客户 {status?.customer_count ?? 0} 条</div>
++      </section>
++
++      <button data-testid="sync-btn" disabled={busy} onClick={() => void syncNow()}>
++        {busy ? "同步中…" : "手动同步"}
+       </button>
+       {msg && <span data-testid="sync-msg">{msg}</span>}
+ 
+@@ -65,6 +107,25 @@ export function App() {
+           ))}
+         </tbody>
+       </table>
++      <div>
++        <button
++          data-testid="conflict-prev"
++          disabled={conflictPage <= 1}
++          onClick={() => void loadConflicts(conflictPage - 1)}
++        >
++          上一页
++        </button>
++        <span data-testid="conflict-page">
++          第 {conflictPage} / {totalPages} 页
++        </span>
++        <button
++          data-testid="conflict-next"
++          disabled={conflictPage >= totalPages}
++          onClick={() => void loadConflicts(conflictPage + 1)}
++        >
++          下一页
++        </button>
++      </div>
+     </div>
+   );
+ }
