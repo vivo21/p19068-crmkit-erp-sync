@@ -1,0 +1,6487 @@
+{
+ "seed": 20261225,
+ "conflicts": [
+  {
+   "base": {
+    "event_id": "EV-CONF-0001",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:01.000Z",
+    "data": {
+     "id": "ERP-W-C001",
+     "name": "冲突客户001原版",
+     "email": "wc001@example.test",
+     "phone": "+86-139-0100-0001",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:01.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0001",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:01.000Z",
+    "data": {
+     "id": "ERP-W-C001",
+     "name": "冲突客户001改版",
+     "email": "wc001@example.test",
+     "phone": "+86-139-0100-0001",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:01.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0002",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:02.000Z",
+    "data": {
+     "id": "ERP-W-C002",
+     "name": "冲突客户002原版",
+     "email": "wc002@example.test",
+     "phone": "+86-139-0100-0002",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:02.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0002",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:02.000Z",
+    "data": {
+     "id": "ERP-W-C002",
+     "name": "冲突客户002改版",
+     "email": "wc002@example.test",
+     "phone": "+86-139-0100-0002",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:02.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0003",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:03.000Z",
+    "data": {
+     "id": "ERP-W-C003",
+     "name": "冲突客户003原版",
+     "email": "wc003@example.test",
+     "phone": "+86-139-0100-0003",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:03.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0003",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:03.000Z",
+    "data": {
+     "id": "ERP-W-C003",
+     "name": "冲突客户003改版",
+     "email": "wc003@example.test",
+     "phone": "+86-139-0100-0003",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:03.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0004",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:04.000Z",
+    "data": {
+     "id": "ERP-W-C004",
+     "name": "冲突客户004原版",
+     "email": "wc004@example.test",
+     "phone": "+86-139-0100-0004",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:04.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0004",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:04.000Z",
+    "data": {
+     "id": "ERP-W-C004",
+     "name": "冲突客户004改版",
+     "email": "wc004@example.test",
+     "phone": "+86-139-0100-0004",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:04.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0005",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:05.000Z",
+    "data": {
+     "id": "ERP-W-C005",
+     "name": "冲突客户005原版",
+     "email": "wc005@example.test",
+     "phone": "+86-139-0100-0005",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:05.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0005",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:05.000Z",
+    "data": {
+     "id": "ERP-W-C005",
+     "name": "冲突客户005改版",
+     "email": "wc005@example.test",
+     "phone": "+86-139-0100-0005",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:05.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0006",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:06.000Z",
+    "data": {
+     "id": "ERP-W-C006",
+     "name": "冲突客户006原版",
+     "email": "wc006@example.test",
+     "phone": "+86-139-0100-0006",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:06.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0006",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:06.000Z",
+    "data": {
+     "id": "ERP-W-C006",
+     "name": "冲突客户006改版",
+     "email": "wc006@example.test",
+     "phone": "+86-139-0100-0006",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:06.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0007",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:07.000Z",
+    "data": {
+     "id": "ERP-W-C007",
+     "name": "冲突客户007原版",
+     "email": "wc007@example.test",
+     "phone": "+86-139-0100-0007",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:07.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0007",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:07.000Z",
+    "data": {
+     "id": "ERP-W-C007",
+     "name": "冲突客户007改版",
+     "email": "wc007@example.test",
+     "phone": "+86-139-0100-0007",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:07.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0008",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:08.000Z",
+    "data": {
+     "id": "ERP-W-C008",
+     "name": "冲突客户008原版",
+     "email": "wc008@example.test",
+     "phone": "+86-139-0100-0008",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:08.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0008",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:08.000Z",
+    "data": {
+     "id": "ERP-W-C008",
+     "name": "冲突客户008改版",
+     "email": "wc008@example.test",
+     "phone": "+86-139-0100-0008",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:08.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0009",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:09.000Z",
+    "data": {
+     "id": "ERP-W-C009",
+     "name": "冲突客户009原版",
+     "email": "wc009@example.test",
+     "phone": "+86-139-0100-0009",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:09.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0009",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:09.000Z",
+    "data": {
+     "id": "ERP-W-C009",
+     "name": "冲突客户009改版",
+     "email": "wc009@example.test",
+     "phone": "+86-139-0100-0009",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:09.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0010",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:10.000Z",
+    "data": {
+     "id": "ERP-W-C010",
+     "name": "冲突客户010原版",
+     "email": "wc010@example.test",
+     "phone": "+86-139-0100-0010",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:10.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0010",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:10.000Z",
+    "data": {
+     "id": "ERP-W-C010",
+     "name": "冲突客户010改版",
+     "email": "wc010@example.test",
+     "phone": "+86-139-0100-0010",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:10.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0011",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:11.000Z",
+    "data": {
+     "id": "ERP-W-C011",
+     "name": "冲突客户011原版",
+     "email": "wc011@example.test",
+     "phone": "+86-139-0100-0011",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:11.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0011",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:11.000Z",
+    "data": {
+     "id": "ERP-W-C011",
+     "name": "冲突客户011改版",
+     "email": "wc011@example.test",
+     "phone": "+86-139-0100-0011",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:11.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0012",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:12.000Z",
+    "data": {
+     "id": "ERP-W-C012",
+     "name": "冲突客户012原版",
+     "email": "wc012@example.test",
+     "phone": "+86-139-0100-0012",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:12.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0012",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:12.000Z",
+    "data": {
+     "id": "ERP-W-C012",
+     "name": "冲突客户012改版",
+     "email": "wc012@example.test",
+     "phone": "+86-139-0100-0012",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:12.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0013",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:13.000Z",
+    "data": {
+     "id": "ERP-W-C013",
+     "name": "冲突客户013原版",
+     "email": "wc013@example.test",
+     "phone": "+86-139-0100-0013",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:13.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0013",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:13.000Z",
+    "data": {
+     "id": "ERP-W-C013",
+     "name": "冲突客户013改版",
+     "email": "wc013@example.test",
+     "phone": "+86-139-0100-0013",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:13.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0014",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:14.000Z",
+    "data": {
+     "id": "ERP-W-C014",
+     "name": "冲突客户014原版",
+     "email": "wc014@example.test",
+     "phone": "+86-139-0100-0014",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:14.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0014",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:14.000Z",
+    "data": {
+     "id": "ERP-W-C014",
+     "name": "冲突客户014改版",
+     "email": "wc014@example.test",
+     "phone": "+86-139-0100-0014",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:14.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0015",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:15.000Z",
+    "data": {
+     "id": "ERP-W-C015",
+     "name": "冲突客户015原版",
+     "email": "wc015@example.test",
+     "phone": "+86-139-0100-0015",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:15.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0015",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:15.000Z",
+    "data": {
+     "id": "ERP-W-C015",
+     "name": "冲突客户015改版",
+     "email": "wc015@example.test",
+     "phone": "+86-139-0100-0015",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:15.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0016",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:16.000Z",
+    "data": {
+     "id": "ERP-W-C016",
+     "name": "冲突客户016原版",
+     "email": "wc016@example.test",
+     "phone": "+86-139-0100-0016",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:16.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0016",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:16.000Z",
+    "data": {
+     "id": "ERP-W-C016",
+     "name": "冲突客户016改版",
+     "email": "wc016@example.test",
+     "phone": "+86-139-0100-0016",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:16.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0017",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:17.000Z",
+    "data": {
+     "id": "ERP-W-C017",
+     "name": "冲突客户017原版",
+     "email": "wc017@example.test",
+     "phone": "+86-139-0100-0017",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:17.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0017",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:17.000Z",
+    "data": {
+     "id": "ERP-W-C017",
+     "name": "冲突客户017改版",
+     "email": "wc017@example.test",
+     "phone": "+86-139-0100-0017",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:17.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0018",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:18.000Z",
+    "data": {
+     "id": "ERP-W-C018",
+     "name": "冲突客户018原版",
+     "email": "wc018@example.test",
+     "phone": "+86-139-0100-0018",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:18.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0018",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:18.000Z",
+    "data": {
+     "id": "ERP-W-C018",
+     "name": "冲突客户018改版",
+     "email": "wc018@example.test",
+     "phone": "+86-139-0100-0018",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:18.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0019",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:19.000Z",
+    "data": {
+     "id": "ERP-W-C019",
+     "name": "冲突客户019原版",
+     "email": "wc019@example.test",
+     "phone": "+86-139-0100-0019",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:19.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0019",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:19.000Z",
+    "data": {
+     "id": "ERP-W-C019",
+     "name": "冲突客户019改版",
+     "email": "wc019@example.test",
+     "phone": "+86-139-0100-0019",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:19.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0020",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:20.000Z",
+    "data": {
+     "id": "ERP-W-C020",
+     "name": "冲突客户020原版",
+     "email": "wc020@example.test",
+     "phone": "+86-139-0100-0020",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:20.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0020",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:20.000Z",
+    "data": {
+     "id": "ERP-W-C020",
+     "name": "冲突客户020改版",
+     "email": "wc020@example.test",
+     "phone": "+86-139-0100-0020",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:20.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0021",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:21.000Z",
+    "data": {
+     "id": "ERP-W-C021",
+     "name": "冲突客户021原版",
+     "email": "wc021@example.test",
+     "phone": "+86-139-0100-0021",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:21.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0021",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:21.000Z",
+    "data": {
+     "id": "ERP-W-C021",
+     "name": "冲突客户021改版",
+     "email": "wc021@example.test",
+     "phone": "+86-139-0100-0021",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:21.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0022",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:22.000Z",
+    "data": {
+     "id": "ERP-W-C022",
+     "name": "冲突客户022原版",
+     "email": "wc022@example.test",
+     "phone": "+86-139-0100-0022",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:22.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0022",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:22.000Z",
+    "data": {
+     "id": "ERP-W-C022",
+     "name": "冲突客户022改版",
+     "email": "wc022@example.test",
+     "phone": "+86-139-0100-0022",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:22.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0023",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:23.000Z",
+    "data": {
+     "id": "ERP-W-C023",
+     "name": "冲突客户023原版",
+     "email": "wc023@example.test",
+     "phone": "+86-139-0100-0023",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:23.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0023",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:23.000Z",
+    "data": {
+     "id": "ERP-W-C023",
+     "name": "冲突客户023改版",
+     "email": "wc023@example.test",
+     "phone": "+86-139-0100-0023",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:23.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0024",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:24.000Z",
+    "data": {
+     "id": "ERP-W-C024",
+     "name": "冲突客户024原版",
+     "email": "wc024@example.test",
+     "phone": "+86-139-0100-0024",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:24.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0024",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:24.000Z",
+    "data": {
+     "id": "ERP-W-C024",
+     "name": "冲突客户024改版",
+     "email": "wc024@example.test",
+     "phone": "+86-139-0100-0024",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:24.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0025",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:25.000Z",
+    "data": {
+     "id": "ERP-W-C025",
+     "name": "冲突客户025原版",
+     "email": "wc025@example.test",
+     "phone": "+86-139-0100-0025",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:25.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0025",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:25.000Z",
+    "data": {
+     "id": "ERP-W-C025",
+     "name": "冲突客户025改版",
+     "email": "wc025@example.test",
+     "phone": "+86-139-0100-0025",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:25.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0026",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:26.000Z",
+    "data": {
+     "id": "ERP-W-C026",
+     "name": "冲突客户026原版",
+     "email": "wc026@example.test",
+     "phone": "+86-139-0100-0026",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:26.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0026",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:26.000Z",
+    "data": {
+     "id": "ERP-W-C026",
+     "name": "冲突客户026改版",
+     "email": "wc026@example.test",
+     "phone": "+86-139-0100-0026",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:26.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0027",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:27.000Z",
+    "data": {
+     "id": "ERP-W-C027",
+     "name": "冲突客户027原版",
+     "email": "wc027@example.test",
+     "phone": "+86-139-0100-0027",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:27.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0027",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:27.000Z",
+    "data": {
+     "id": "ERP-W-C027",
+     "name": "冲突客户027改版",
+     "email": "wc027@example.test",
+     "phone": "+86-139-0100-0027",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:27.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0028",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:28.000Z",
+    "data": {
+     "id": "ERP-W-C028",
+     "name": "冲突客户028原版",
+     "email": "wc028@example.test",
+     "phone": "+86-139-0100-0028",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:28.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0028",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:28.000Z",
+    "data": {
+     "id": "ERP-W-C028",
+     "name": "冲突客户028改版",
+     "email": "wc028@example.test",
+     "phone": "+86-139-0100-0028",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:28.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0029",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:29.000Z",
+    "data": {
+     "id": "ERP-W-C029",
+     "name": "冲突客户029原版",
+     "email": "wc029@example.test",
+     "phone": "+86-139-0100-0029",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:29.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0029",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:29.000Z",
+    "data": {
+     "id": "ERP-W-C029",
+     "name": "冲突客户029改版",
+     "email": "wc029@example.test",
+     "phone": "+86-139-0100-0029",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:29.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0030",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:30.000Z",
+    "data": {
+     "id": "ERP-W-C030",
+     "name": "冲突客户030原版",
+     "email": "wc030@example.test",
+     "phone": "+86-139-0100-0030",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:30.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0030",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:30.000Z",
+    "data": {
+     "id": "ERP-W-C030",
+     "name": "冲突客户030改版",
+     "email": "wc030@example.test",
+     "phone": "+86-139-0100-0030",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:30.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0031",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:31.000Z",
+    "data": {
+     "id": "ERP-W-C031",
+     "name": "冲突客户031原版",
+     "email": "wc031@example.test",
+     "phone": "+86-139-0100-0031",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:31.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0031",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:31.000Z",
+    "data": {
+     "id": "ERP-W-C031",
+     "name": "冲突客户031改版",
+     "email": "wc031@example.test",
+     "phone": "+86-139-0100-0031",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:31.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0032",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:32.000Z",
+    "data": {
+     "id": "ERP-W-C032",
+     "name": "冲突客户032原版",
+     "email": "wc032@example.test",
+     "phone": "+86-139-0100-0032",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:32.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0032",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:32.000Z",
+    "data": {
+     "id": "ERP-W-C032",
+     "name": "冲突客户032改版",
+     "email": "wc032@example.test",
+     "phone": "+86-139-0100-0032",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:32.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0033",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:33.000Z",
+    "data": {
+     "id": "ERP-W-C033",
+     "name": "冲突客户033原版",
+     "email": "wc033@example.test",
+     "phone": "+86-139-0100-0033",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:33.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0033",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:33.000Z",
+    "data": {
+     "id": "ERP-W-C033",
+     "name": "冲突客户033改版",
+     "email": "wc033@example.test",
+     "phone": "+86-139-0100-0033",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:33.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0034",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:34.000Z",
+    "data": {
+     "id": "ERP-W-C034",
+     "name": "冲突客户034原版",
+     "email": "wc034@example.test",
+     "phone": "+86-139-0100-0034",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:34.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0034",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:34.000Z",
+    "data": {
+     "id": "ERP-W-C034",
+     "name": "冲突客户034改版",
+     "email": "wc034@example.test",
+     "phone": "+86-139-0100-0034",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:34.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0035",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:35.000Z",
+    "data": {
+     "id": "ERP-W-C035",
+     "name": "冲突客户035原版",
+     "email": "wc035@example.test",
+     "phone": "+86-139-0100-0035",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:35.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0035",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:35.000Z",
+    "data": {
+     "id": "ERP-W-C035",
+     "name": "冲突客户035改版",
+     "email": "wc035@example.test",
+     "phone": "+86-139-0100-0035",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:35.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0036",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:36.000Z",
+    "data": {
+     "id": "ERP-W-C036",
+     "name": "冲突客户036原版",
+     "email": "wc036@example.test",
+     "phone": "+86-139-0100-0036",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:36.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0036",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:36.000Z",
+    "data": {
+     "id": "ERP-W-C036",
+     "name": "冲突客户036改版",
+     "email": "wc036@example.test",
+     "phone": "+86-139-0100-0036",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:36.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0037",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:37.000Z",
+    "data": {
+     "id": "ERP-W-C037",
+     "name": "冲突客户037原版",
+     "email": "wc037@example.test",
+     "phone": "+86-139-0100-0037",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:37.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0037",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:37.000Z",
+    "data": {
+     "id": "ERP-W-C037",
+     "name": "冲突客户037改版",
+     "email": "wc037@example.test",
+     "phone": "+86-139-0100-0037",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:37.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0038",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:38.000Z",
+    "data": {
+     "id": "ERP-W-C038",
+     "name": "冲突客户038原版",
+     "email": "wc038@example.test",
+     "phone": "+86-139-0100-0038",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:38.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0038",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:38.000Z",
+    "data": {
+     "id": "ERP-W-C038",
+     "name": "冲突客户038改版",
+     "email": "wc038@example.test",
+     "phone": "+86-139-0100-0038",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:38.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0039",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:39.000Z",
+    "data": {
+     "id": "ERP-W-C039",
+     "name": "冲突客户039原版",
+     "email": "wc039@example.test",
+     "phone": "+86-139-0100-0039",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:39.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0039",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:39.000Z",
+    "data": {
+     "id": "ERP-W-C039",
+     "name": "冲突客户039改版",
+     "email": "wc039@example.test",
+     "phone": "+86-139-0100-0039",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:39.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0040",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:40.000Z",
+    "data": {
+     "id": "ERP-W-C040",
+     "name": "冲突客户040原版",
+     "email": "wc040@example.test",
+     "phone": "+86-139-0100-0040",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:40.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0040",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:40.000Z",
+    "data": {
+     "id": "ERP-W-C040",
+     "name": "冲突客户040改版",
+     "email": "wc040@example.test",
+     "phone": "+86-139-0100-0040",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:40.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0041",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:41.000Z",
+    "data": {
+     "id": "ERP-W-C041",
+     "name": "冲突客户041原版",
+     "email": "wc041@example.test",
+     "phone": "+86-139-0100-0041",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:41.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0041",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:41.000Z",
+    "data": {
+     "id": "ERP-W-C041",
+     "name": "冲突客户041改版",
+     "email": "wc041@example.test",
+     "phone": "+86-139-0100-0041",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:41.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0042",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:42.000Z",
+    "data": {
+     "id": "ERP-W-C042",
+     "name": "冲突客户042原版",
+     "email": "wc042@example.test",
+     "phone": "+86-139-0100-0042",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:42.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0042",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:42.000Z",
+    "data": {
+     "id": "ERP-W-C042",
+     "name": "冲突客户042改版",
+     "email": "wc042@example.test",
+     "phone": "+86-139-0100-0042",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:42.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0043",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:43.000Z",
+    "data": {
+     "id": "ERP-W-C043",
+     "name": "冲突客户043原版",
+     "email": "wc043@example.test",
+     "phone": "+86-139-0100-0043",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:43.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0043",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:43.000Z",
+    "data": {
+     "id": "ERP-W-C043",
+     "name": "冲突客户043改版",
+     "email": "wc043@example.test",
+     "phone": "+86-139-0100-0043",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:43.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0044",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:44.000Z",
+    "data": {
+     "id": "ERP-W-C044",
+     "name": "冲突客户044原版",
+     "email": "wc044@example.test",
+     "phone": "+86-139-0100-0044",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:44.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0044",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:44.000Z",
+    "data": {
+     "id": "ERP-W-C044",
+     "name": "冲突客户044改版",
+     "email": "wc044@example.test",
+     "phone": "+86-139-0100-0044",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:44.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0045",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:45.000Z",
+    "data": {
+     "id": "ERP-W-C045",
+     "name": "冲突客户045原版",
+     "email": "wc045@example.test",
+     "phone": "+86-139-0100-0045",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:45.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0045",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:45.000Z",
+    "data": {
+     "id": "ERP-W-C045",
+     "name": "冲突客户045改版",
+     "email": "wc045@example.test",
+     "phone": "+86-139-0100-0045",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:45.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0046",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:46.000Z",
+    "data": {
+     "id": "ERP-W-C046",
+     "name": "冲突客户046原版",
+     "email": "wc046@example.test",
+     "phone": "+86-139-0100-0046",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:46.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0046",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:46.000Z",
+    "data": {
+     "id": "ERP-W-C046",
+     "name": "冲突客户046改版",
+     "email": "wc046@example.test",
+     "phone": "+86-139-0100-0046",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:46.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0047",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:47.000Z",
+    "data": {
+     "id": "ERP-W-C047",
+     "name": "冲突客户047原版",
+     "email": "wc047@example.test",
+     "phone": "+86-139-0100-0047",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:47.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0047",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:47.000Z",
+    "data": {
+     "id": "ERP-W-C047",
+     "name": "冲突客户047改版",
+     "email": "wc047@example.test",
+     "phone": "+86-139-0100-0047",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:47.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0048",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:48.000Z",
+    "data": {
+     "id": "ERP-W-C048",
+     "name": "冲突客户048原版",
+     "email": "wc048@example.test",
+     "phone": "+86-139-0100-0048",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:48.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0048",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:48.000Z",
+    "data": {
+     "id": "ERP-W-C048",
+     "name": "冲突客户048改版",
+     "email": "wc048@example.test",
+     "phone": "+86-139-0100-0048",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:48.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0049",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:49.000Z",
+    "data": {
+     "id": "ERP-W-C049",
+     "name": "冲突客户049原版",
+     "email": "wc049@example.test",
+     "phone": "+86-139-0100-0049",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:49.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0049",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:49.000Z",
+    "data": {
+     "id": "ERP-W-C049",
+     "name": "冲突客户049改版",
+     "email": "wc049@example.test",
+     "phone": "+86-139-0100-0049",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:49.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0050",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:50.000Z",
+    "data": {
+     "id": "ERP-W-C050",
+     "name": "冲突客户050原版",
+     "email": "wc050@example.test",
+     "phone": "+86-139-0100-0050",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:50.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0050",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:50.000Z",
+    "data": {
+     "id": "ERP-W-C050",
+     "name": "冲突客户050改版",
+     "email": "wc050@example.test",
+     "phone": "+86-139-0100-0050",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:50.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0051",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:51.000Z",
+    "data": {
+     "id": "ERP-W-C051",
+     "name": "冲突客户051原版",
+     "email": "wc051@example.test",
+     "phone": "+86-139-0100-0051",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:51.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0051",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:51.000Z",
+    "data": {
+     "id": "ERP-W-C051",
+     "name": "冲突客户051改版",
+     "email": "wc051@example.test",
+     "phone": "+86-139-0100-0051",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:51.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0052",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:52.000Z",
+    "data": {
+     "id": "ERP-W-C052",
+     "name": "冲突客户052原版",
+     "email": "wc052@example.test",
+     "phone": "+86-139-0100-0052",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:52.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0052",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:52.000Z",
+    "data": {
+     "id": "ERP-W-C052",
+     "name": "冲突客户052改版",
+     "email": "wc052@example.test",
+     "phone": "+86-139-0100-0052",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:52.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0053",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:53.000Z",
+    "data": {
+     "id": "ERP-W-C053",
+     "name": "冲突客户053原版",
+     "email": "wc053@example.test",
+     "phone": "+86-139-0100-0053",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:53.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0053",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:53.000Z",
+    "data": {
+     "id": "ERP-W-C053",
+     "name": "冲突客户053改版",
+     "email": "wc053@example.test",
+     "phone": "+86-139-0100-0053",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:53.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0054",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:54.000Z",
+    "data": {
+     "id": "ERP-W-C054",
+     "name": "冲突客户054原版",
+     "email": "wc054@example.test",
+     "phone": "+86-139-0100-0054",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:54.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0054",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:54.000Z",
+    "data": {
+     "id": "ERP-W-C054",
+     "name": "冲突客户054改版",
+     "email": "wc054@example.test",
+     "phone": "+86-139-0100-0054",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:54.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0055",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:55.000Z",
+    "data": {
+     "id": "ERP-W-C055",
+     "name": "冲突客户055原版",
+     "email": "wc055@example.test",
+     "phone": "+86-139-0100-0055",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:55.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0055",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:55.000Z",
+    "data": {
+     "id": "ERP-W-C055",
+     "name": "冲突客户055改版",
+     "email": "wc055@example.test",
+     "phone": "+86-139-0100-0055",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:55.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0056",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:56.000Z",
+    "data": {
+     "id": "ERP-W-C056",
+     "name": "冲突客户056原版",
+     "email": "wc056@example.test",
+     "phone": "+86-139-0100-0056",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:56.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0056",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:56.000Z",
+    "data": {
+     "id": "ERP-W-C056",
+     "name": "冲突客户056改版",
+     "email": "wc056@example.test",
+     "phone": "+86-139-0100-0056",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:56.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0057",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:57.000Z",
+    "data": {
+     "id": "ERP-W-C057",
+     "name": "冲突客户057原版",
+     "email": "wc057@example.test",
+     "phone": "+86-139-0100-0057",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:57.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0057",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:57.000Z",
+    "data": {
+     "id": "ERP-W-C057",
+     "name": "冲突客户057改版",
+     "email": "wc057@example.test",
+     "phone": "+86-139-0100-0057",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:57.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0058",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:58.000Z",
+    "data": {
+     "id": "ERP-W-C058",
+     "name": "冲突客户058原版",
+     "email": "wc058@example.test",
+     "phone": "+86-139-0100-0058",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:58.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0058",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:58.000Z",
+    "data": {
+     "id": "ERP-W-C058",
+     "name": "冲突客户058改版",
+     "email": "wc058@example.test",
+     "phone": "+86-139-0100-0058",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:58.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0059",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:00:59.000Z",
+    "data": {
+     "id": "ERP-W-C059",
+     "name": "冲突客户059原版",
+     "email": "wc059@example.test",
+     "phone": "+86-139-0100-0059",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:00:59.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0059",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:00:59.000Z",
+    "data": {
+     "id": "ERP-W-C059",
+     "name": "冲突客户059改版",
+     "email": "wc059@example.test",
+     "phone": "+86-139-0100-0059",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:00:59.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0060",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:00.000Z",
+    "data": {
+     "id": "ERP-W-C060",
+     "name": "冲突客户060原版",
+     "email": "wc060@example.test",
+     "phone": "+86-139-0100-0060",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:00.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0060",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:00.000Z",
+    "data": {
+     "id": "ERP-W-C060",
+     "name": "冲突客户060改版",
+     "email": "wc060@example.test",
+     "phone": "+86-139-0100-0060",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:00.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0061",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:01.000Z",
+    "data": {
+     "id": "ERP-W-C061",
+     "name": "冲突客户061原版",
+     "email": "wc061@example.test",
+     "phone": "+86-139-0100-0061",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:01.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0061",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:01.000Z",
+    "data": {
+     "id": "ERP-W-C061",
+     "name": "冲突客户061改版",
+     "email": "wc061@example.test",
+     "phone": "+86-139-0100-0061",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:01.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0062",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:02.000Z",
+    "data": {
+     "id": "ERP-W-C062",
+     "name": "冲突客户062原版",
+     "email": "wc062@example.test",
+     "phone": "+86-139-0100-0062",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:02.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0062",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:02.000Z",
+    "data": {
+     "id": "ERP-W-C062",
+     "name": "冲突客户062改版",
+     "email": "wc062@example.test",
+     "phone": "+86-139-0100-0062",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:02.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0063",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:03.000Z",
+    "data": {
+     "id": "ERP-W-C063",
+     "name": "冲突客户063原版",
+     "email": "wc063@example.test",
+     "phone": "+86-139-0100-0063",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:03.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0063",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:03.000Z",
+    "data": {
+     "id": "ERP-W-C063",
+     "name": "冲突客户063改版",
+     "email": "wc063@example.test",
+     "phone": "+86-139-0100-0063",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:03.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0064",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:04.000Z",
+    "data": {
+     "id": "ERP-W-C064",
+     "name": "冲突客户064原版",
+     "email": "wc064@example.test",
+     "phone": "+86-139-0100-0064",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:04.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0064",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:04.000Z",
+    "data": {
+     "id": "ERP-W-C064",
+     "name": "冲突客户064改版",
+     "email": "wc064@example.test",
+     "phone": "+86-139-0100-0064",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:04.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0065",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:05.000Z",
+    "data": {
+     "id": "ERP-W-C065",
+     "name": "冲突客户065原版",
+     "email": "wc065@example.test",
+     "phone": "+86-139-0100-0065",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:05.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0065",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:05.000Z",
+    "data": {
+     "id": "ERP-W-C065",
+     "name": "冲突客户065改版",
+     "email": "wc065@example.test",
+     "phone": "+86-139-0100-0065",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:05.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0066",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:06.000Z",
+    "data": {
+     "id": "ERP-W-C066",
+     "name": "冲突客户066原版",
+     "email": "wc066@example.test",
+     "phone": "+86-139-0100-0066",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:06.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0066",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:06.000Z",
+    "data": {
+     "id": "ERP-W-C066",
+     "name": "冲突客户066改版",
+     "email": "wc066@example.test",
+     "phone": "+86-139-0100-0066",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:06.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0067",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:07.000Z",
+    "data": {
+     "id": "ERP-W-C067",
+     "name": "冲突客户067原版",
+     "email": "wc067@example.test",
+     "phone": "+86-139-0100-0067",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:07.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0067",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:07.000Z",
+    "data": {
+     "id": "ERP-W-C067",
+     "name": "冲突客户067改版",
+     "email": "wc067@example.test",
+     "phone": "+86-139-0100-0067",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:07.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0068",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:08.000Z",
+    "data": {
+     "id": "ERP-W-C068",
+     "name": "冲突客户068原版",
+     "email": "wc068@example.test",
+     "phone": "+86-139-0100-0068",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:08.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0068",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:08.000Z",
+    "data": {
+     "id": "ERP-W-C068",
+     "name": "冲突客户068改版",
+     "email": "wc068@example.test",
+     "phone": "+86-139-0100-0068",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:08.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0069",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:09.000Z",
+    "data": {
+     "id": "ERP-W-C069",
+     "name": "冲突客户069原版",
+     "email": "wc069@example.test",
+     "phone": "+86-139-0100-0069",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:09.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0069",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:09.000Z",
+    "data": {
+     "id": "ERP-W-C069",
+     "name": "冲突客户069改版",
+     "email": "wc069@example.test",
+     "phone": "+86-139-0100-0069",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:09.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0070",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:10.000Z",
+    "data": {
+     "id": "ERP-W-C070",
+     "name": "冲突客户070原版",
+     "email": "wc070@example.test",
+     "phone": "+86-139-0100-0070",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:10.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0070",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:10.000Z",
+    "data": {
+     "id": "ERP-W-C070",
+     "name": "冲突客户070改版",
+     "email": "wc070@example.test",
+     "phone": "+86-139-0100-0070",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:10.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0071",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:11.000Z",
+    "data": {
+     "id": "ERP-W-C071",
+     "name": "冲突客户071原版",
+     "email": "wc071@example.test",
+     "phone": "+86-139-0100-0071",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:11.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0071",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:11.000Z",
+    "data": {
+     "id": "ERP-W-C071",
+     "name": "冲突客户071改版",
+     "email": "wc071@example.test",
+     "phone": "+86-139-0100-0071",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:11.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0072",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:12.000Z",
+    "data": {
+     "id": "ERP-W-C072",
+     "name": "冲突客户072原版",
+     "email": "wc072@example.test",
+     "phone": "+86-139-0100-0072",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:12.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0072",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:12.000Z",
+    "data": {
+     "id": "ERP-W-C072",
+     "name": "冲突客户072改版",
+     "email": "wc072@example.test",
+     "phone": "+86-139-0100-0072",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:12.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0073",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:13.000Z",
+    "data": {
+     "id": "ERP-W-C073",
+     "name": "冲突客户073原版",
+     "email": "wc073@example.test",
+     "phone": "+86-139-0100-0073",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:13.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0073",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:13.000Z",
+    "data": {
+     "id": "ERP-W-C073",
+     "name": "冲突客户073改版",
+     "email": "wc073@example.test",
+     "phone": "+86-139-0100-0073",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:13.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0074",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:14.000Z",
+    "data": {
+     "id": "ERP-W-C074",
+     "name": "冲突客户074原版",
+     "email": "wc074@example.test",
+     "phone": "+86-139-0100-0074",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:14.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0074",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:14.000Z",
+    "data": {
+     "id": "ERP-W-C074",
+     "name": "冲突客户074改版",
+     "email": "wc074@example.test",
+     "phone": "+86-139-0100-0074",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:14.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0075",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:15.000Z",
+    "data": {
+     "id": "ERP-W-C075",
+     "name": "冲突客户075原版",
+     "email": "wc075@example.test",
+     "phone": "+86-139-0100-0075",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:15.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0075",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:15.000Z",
+    "data": {
+     "id": "ERP-W-C075",
+     "name": "冲突客户075改版",
+     "email": "wc075@example.test",
+     "phone": "+86-139-0100-0075",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:15.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0076",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:16.000Z",
+    "data": {
+     "id": "ERP-W-C076",
+     "name": "冲突客户076原版",
+     "email": "wc076@example.test",
+     "phone": "+86-139-0100-0076",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:16.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0076",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:16.000Z",
+    "data": {
+     "id": "ERP-W-C076",
+     "name": "冲突客户076改版",
+     "email": "wc076@example.test",
+     "phone": "+86-139-0100-0076",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:16.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0077",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:17.000Z",
+    "data": {
+     "id": "ERP-W-C077",
+     "name": "冲突客户077原版",
+     "email": "wc077@example.test",
+     "phone": "+86-139-0100-0077",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:17.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0077",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:17.000Z",
+    "data": {
+     "id": "ERP-W-C077",
+     "name": "冲突客户077改版",
+     "email": "wc077@example.test",
+     "phone": "+86-139-0100-0077",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:17.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0078",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:18.000Z",
+    "data": {
+     "id": "ERP-W-C078",
+     "name": "冲突客户078原版",
+     "email": "wc078@example.test",
+     "phone": "+86-139-0100-0078",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:18.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0078",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:18.000Z",
+    "data": {
+     "id": "ERP-W-C078",
+     "name": "冲突客户078改版",
+     "email": "wc078@example.test",
+     "phone": "+86-139-0100-0078",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:18.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0079",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:19.000Z",
+    "data": {
+     "id": "ERP-W-C079",
+     "name": "冲突客户079原版",
+     "email": "wc079@example.test",
+     "phone": "+86-139-0100-0079",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:19.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0079",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:19.000Z",
+    "data": {
+     "id": "ERP-W-C079",
+     "name": "冲突客户079改版",
+     "email": "wc079@example.test",
+     "phone": "+86-139-0100-0079",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:19.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0080",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:20.000Z",
+    "data": {
+     "id": "ERP-W-C080",
+     "name": "冲突客户080原版",
+     "email": "wc080@example.test",
+     "phone": "+86-139-0100-0080",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:20.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0080",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:20.000Z",
+    "data": {
+     "id": "ERP-W-C080",
+     "name": "冲突客户080改版",
+     "email": "wc080@example.test",
+     "phone": "+86-139-0100-0080",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:20.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0081",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:21.000Z",
+    "data": {
+     "id": "ERP-W-C081",
+     "name": "冲突客户081原版",
+     "email": "wc081@example.test",
+     "phone": "+86-139-0100-0081",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:21.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0081",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:21.000Z",
+    "data": {
+     "id": "ERP-W-C081",
+     "name": "冲突客户081改版",
+     "email": "wc081@example.test",
+     "phone": "+86-139-0100-0081",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:21.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0082",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:22.000Z",
+    "data": {
+     "id": "ERP-W-C082",
+     "name": "冲突客户082原版",
+     "email": "wc082@example.test",
+     "phone": "+86-139-0100-0082",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:22.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0082",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:22.000Z",
+    "data": {
+     "id": "ERP-W-C082",
+     "name": "冲突客户082改版",
+     "email": "wc082@example.test",
+     "phone": "+86-139-0100-0082",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:22.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0083",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:23.000Z",
+    "data": {
+     "id": "ERP-W-C083",
+     "name": "冲突客户083原版",
+     "email": "wc083@example.test",
+     "phone": "+86-139-0100-0083",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:23.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0083",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:23.000Z",
+    "data": {
+     "id": "ERP-W-C083",
+     "name": "冲突客户083改版",
+     "email": "wc083@example.test",
+     "phone": "+86-139-0100-0083",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:23.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0084",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:24.000Z",
+    "data": {
+     "id": "ERP-W-C084",
+     "name": "冲突客户084原版",
+     "email": "wc084@example.test",
+     "phone": "+86-139-0100-0084",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:24.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0084",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:24.000Z",
+    "data": {
+     "id": "ERP-W-C084",
+     "name": "冲突客户084改版",
+     "email": "wc084@example.test",
+     "phone": "+86-139-0100-0084",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:24.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0085",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:25.000Z",
+    "data": {
+     "id": "ERP-W-C085",
+     "name": "冲突客户085原版",
+     "email": "wc085@example.test",
+     "phone": "+86-139-0100-0085",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:25.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0085",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:25.000Z",
+    "data": {
+     "id": "ERP-W-C085",
+     "name": "冲突客户085改版",
+     "email": "wc085@example.test",
+     "phone": "+86-139-0100-0085",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:25.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0086",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:26.000Z",
+    "data": {
+     "id": "ERP-W-C086",
+     "name": "冲突客户086原版",
+     "email": "wc086@example.test",
+     "phone": "+86-139-0100-0086",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:26.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0086",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:26.000Z",
+    "data": {
+     "id": "ERP-W-C086",
+     "name": "冲突客户086改版",
+     "email": "wc086@example.test",
+     "phone": "+86-139-0100-0086",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:26.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0087",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:27.000Z",
+    "data": {
+     "id": "ERP-W-C087",
+     "name": "冲突客户087原版",
+     "email": "wc087@example.test",
+     "phone": "+86-139-0100-0087",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:27.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0087",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:27.000Z",
+    "data": {
+     "id": "ERP-W-C087",
+     "name": "冲突客户087改版",
+     "email": "wc087@example.test",
+     "phone": "+86-139-0100-0087",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:27.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0088",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:28.000Z",
+    "data": {
+     "id": "ERP-W-C088",
+     "name": "冲突客户088原版",
+     "email": "wc088@example.test",
+     "phone": "+86-139-0100-0088",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:28.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0088",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:28.000Z",
+    "data": {
+     "id": "ERP-W-C088",
+     "name": "冲突客户088改版",
+     "email": "wc088@example.test",
+     "phone": "+86-139-0100-0088",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:28.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0089",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:29.000Z",
+    "data": {
+     "id": "ERP-W-C089",
+     "name": "冲突客户089原版",
+     "email": "wc089@example.test",
+     "phone": "+86-139-0100-0089",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:29.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0089",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:29.000Z",
+    "data": {
+     "id": "ERP-W-C089",
+     "name": "冲突客户089改版",
+     "email": "wc089@example.test",
+     "phone": "+86-139-0100-0089",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:29.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0090",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:30.000Z",
+    "data": {
+     "id": "ERP-W-C090",
+     "name": "冲突客户090原版",
+     "email": "wc090@example.test",
+     "phone": "+86-139-0100-0090",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:30.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0090",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:30.000Z",
+    "data": {
+     "id": "ERP-W-C090",
+     "name": "冲突客户090改版",
+     "email": "wc090@example.test",
+     "phone": "+86-139-0100-0090",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:30.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0091",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:31.000Z",
+    "data": {
+     "id": "ERP-W-C091",
+     "name": "冲突客户091原版",
+     "email": "wc091@example.test",
+     "phone": "+86-139-0100-0091",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:31.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0091",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:31.000Z",
+    "data": {
+     "id": "ERP-W-C091",
+     "name": "冲突客户091改版",
+     "email": "wc091@example.test",
+     "phone": "+86-139-0100-0091",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:31.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0092",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:32.000Z",
+    "data": {
+     "id": "ERP-W-C092",
+     "name": "冲突客户092原版",
+     "email": "wc092@example.test",
+     "phone": "+86-139-0100-0092",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:32.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0092",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:32.000Z",
+    "data": {
+     "id": "ERP-W-C092",
+     "name": "冲突客户092改版",
+     "email": "wc092@example.test",
+     "phone": "+86-139-0100-0092",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:32.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0093",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:33.000Z",
+    "data": {
+     "id": "ERP-W-C093",
+     "name": "冲突客户093原版",
+     "email": "wc093@example.test",
+     "phone": "+86-139-0100-0093",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:33.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0093",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:33.000Z",
+    "data": {
+     "id": "ERP-W-C093",
+     "name": "冲突客户093改版",
+     "email": "wc093@example.test",
+     "phone": "+86-139-0100-0093",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:33.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0094",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:34.000Z",
+    "data": {
+     "id": "ERP-W-C094",
+     "name": "冲突客户094原版",
+     "email": "wc094@example.test",
+     "phone": "+86-139-0100-0094",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:34.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0094",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:34.000Z",
+    "data": {
+     "id": "ERP-W-C094",
+     "name": "冲突客户094改版",
+     "email": "wc094@example.test",
+     "phone": "+86-139-0100-0094",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:34.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0095",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:35.000Z",
+    "data": {
+     "id": "ERP-W-C095",
+     "name": "冲突客户095原版",
+     "email": "wc095@example.test",
+     "phone": "+86-139-0100-0095",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:35.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0095",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:35.000Z",
+    "data": {
+     "id": "ERP-W-C095",
+     "name": "冲突客户095改版",
+     "email": "wc095@example.test",
+     "phone": "+86-139-0100-0095",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:35.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0096",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:36.000Z",
+    "data": {
+     "id": "ERP-W-C096",
+     "name": "冲突客户096原版",
+     "email": "wc096@example.test",
+     "phone": "+86-139-0100-0096",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:36.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0096",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:36.000Z",
+    "data": {
+     "id": "ERP-W-C096",
+     "name": "冲突客户096改版",
+     "email": "wc096@example.test",
+     "phone": "+86-139-0100-0096",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:36.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0097",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:37.000Z",
+    "data": {
+     "id": "ERP-W-C097",
+     "name": "冲突客户097原版",
+     "email": "wc097@example.test",
+     "phone": "+86-139-0100-0097",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:37.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0097",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:37.000Z",
+    "data": {
+     "id": "ERP-W-C097",
+     "name": "冲突客户097改版",
+     "email": "wc097@example.test",
+     "phone": "+86-139-0100-0097",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:37.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0098",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:38.000Z",
+    "data": {
+     "id": "ERP-W-C098",
+     "name": "冲突客户098原版",
+     "email": "wc098@example.test",
+     "phone": "+86-139-0100-0098",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:38.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0098",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:38.000Z",
+    "data": {
+     "id": "ERP-W-C098",
+     "name": "冲突客户098改版",
+     "email": "wc098@example.test",
+     "phone": "+86-139-0100-0098",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:38.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0099",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:39.000Z",
+    "data": {
+     "id": "ERP-W-C099",
+     "name": "冲突客户099原版",
+     "email": "wc099@example.test",
+     "phone": "+86-139-0100-0099",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:39.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0099",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:39.000Z",
+    "data": {
+     "id": "ERP-W-C099",
+     "name": "冲突客户099改版",
+     "email": "wc099@example.test",
+     "phone": "+86-139-0100-0099",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:39.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0100",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:40.000Z",
+    "data": {
+     "id": "ERP-W-C100",
+     "name": "冲突客户100原版",
+     "email": "wc100@example.test",
+     "phone": "+86-139-0100-0100",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:40.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0100",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:40.000Z",
+    "data": {
+     "id": "ERP-W-C100",
+     "name": "冲突客户100改版",
+     "email": "wc100@example.test",
+     "phone": "+86-139-0100-0100",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:40.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0101",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:41.000Z",
+    "data": {
+     "id": "ERP-W-C101",
+     "name": "冲突客户101原版",
+     "email": "wc101@example.test",
+     "phone": "+86-139-0100-0101",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:41.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0101",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:41.000Z",
+    "data": {
+     "id": "ERP-W-C101",
+     "name": "冲突客户101改版",
+     "email": "wc101@example.test",
+     "phone": "+86-139-0100-0101",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:41.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0102",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:42.000Z",
+    "data": {
+     "id": "ERP-W-C102",
+     "name": "冲突客户102原版",
+     "email": "wc102@example.test",
+     "phone": "+86-139-0100-0102",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:42.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0102",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:42.000Z",
+    "data": {
+     "id": "ERP-W-C102",
+     "name": "冲突客户102改版",
+     "email": "wc102@example.test",
+     "phone": "+86-139-0100-0102",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:42.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0103",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:43.000Z",
+    "data": {
+     "id": "ERP-W-C103",
+     "name": "冲突客户103原版",
+     "email": "wc103@example.test",
+     "phone": "+86-139-0100-0103",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:43.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0103",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:43.000Z",
+    "data": {
+     "id": "ERP-W-C103",
+     "name": "冲突客户103改版",
+     "email": "wc103@example.test",
+     "phone": "+86-139-0100-0103",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:43.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0104",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:44.000Z",
+    "data": {
+     "id": "ERP-W-C104",
+     "name": "冲突客户104原版",
+     "email": "wc104@example.test",
+     "phone": "+86-139-0100-0104",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:44.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0104",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:44.000Z",
+    "data": {
+     "id": "ERP-W-C104",
+     "name": "冲突客户104改版",
+     "email": "wc104@example.test",
+     "phone": "+86-139-0100-0104",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:44.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0105",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:45.000Z",
+    "data": {
+     "id": "ERP-W-C105",
+     "name": "冲突客户105原版",
+     "email": "wc105@example.test",
+     "phone": "+86-139-0100-0105",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:45.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0105",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:45.000Z",
+    "data": {
+     "id": "ERP-W-C105",
+     "name": "冲突客户105改版",
+     "email": "wc105@example.test",
+     "phone": "+86-139-0100-0105",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:45.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0106",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:46.000Z",
+    "data": {
+     "id": "ERP-W-C106",
+     "name": "冲突客户106原版",
+     "email": "wc106@example.test",
+     "phone": "+86-139-0100-0106",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:46.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0106",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:46.000Z",
+    "data": {
+     "id": "ERP-W-C106",
+     "name": "冲突客户106改版",
+     "email": "wc106@example.test",
+     "phone": "+86-139-0100-0106",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:46.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0107",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:47.000Z",
+    "data": {
+     "id": "ERP-W-C107",
+     "name": "冲突客户107原版",
+     "email": "wc107@example.test",
+     "phone": "+86-139-0100-0107",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:47.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0107",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:47.000Z",
+    "data": {
+     "id": "ERP-W-C107",
+     "name": "冲突客户107改版",
+     "email": "wc107@example.test",
+     "phone": "+86-139-0100-0107",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:47.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0108",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:48.000Z",
+    "data": {
+     "id": "ERP-W-C108",
+     "name": "冲突客户108原版",
+     "email": "wc108@example.test",
+     "phone": "+86-139-0100-0108",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:48.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0108",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:48.000Z",
+    "data": {
+     "id": "ERP-W-C108",
+     "name": "冲突客户108改版",
+     "email": "wc108@example.test",
+     "phone": "+86-139-0100-0108",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:48.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0109",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:49.000Z",
+    "data": {
+     "id": "ERP-W-C109",
+     "name": "冲突客户109原版",
+     "email": "wc109@example.test",
+     "phone": "+86-139-0100-0109",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:49.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0109",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:49.000Z",
+    "data": {
+     "id": "ERP-W-C109",
+     "name": "冲突客户109改版",
+     "email": "wc109@example.test",
+     "phone": "+86-139-0100-0109",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:49.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0110",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:50.000Z",
+    "data": {
+     "id": "ERP-W-C110",
+     "name": "冲突客户110原版",
+     "email": "wc110@example.test",
+     "phone": "+86-139-0100-0110",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:50.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0110",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:50.000Z",
+    "data": {
+     "id": "ERP-W-C110",
+     "name": "冲突客户110改版",
+     "email": "wc110@example.test",
+     "phone": "+86-139-0100-0110",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:50.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0111",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:51.000Z",
+    "data": {
+     "id": "ERP-W-C111",
+     "name": "冲突客户111原版",
+     "email": "wc111@example.test",
+     "phone": "+86-139-0100-0111",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:51.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0111",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:51.000Z",
+    "data": {
+     "id": "ERP-W-C111",
+     "name": "冲突客户111改版",
+     "email": "wc111@example.test",
+     "phone": "+86-139-0100-0111",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:51.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0112",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:52.000Z",
+    "data": {
+     "id": "ERP-W-C112",
+     "name": "冲突客户112原版",
+     "email": "wc112@example.test",
+     "phone": "+86-139-0100-0112",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:52.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0112",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:52.000Z",
+    "data": {
+     "id": "ERP-W-C112",
+     "name": "冲突客户112改版",
+     "email": "wc112@example.test",
+     "phone": "+86-139-0100-0112",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:52.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0113",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:53.000Z",
+    "data": {
+     "id": "ERP-W-C113",
+     "name": "冲突客户113原版",
+     "email": "wc113@example.test",
+     "phone": "+86-139-0100-0113",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:53.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0113",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:53.000Z",
+    "data": {
+     "id": "ERP-W-C113",
+     "name": "冲突客户113改版",
+     "email": "wc113@example.test",
+     "phone": "+86-139-0100-0113",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:53.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0114",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:54.000Z",
+    "data": {
+     "id": "ERP-W-C114",
+     "name": "冲突客户114原版",
+     "email": "wc114@example.test",
+     "phone": "+86-139-0100-0114",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:54.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0114",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:54.000Z",
+    "data": {
+     "id": "ERP-W-C114",
+     "name": "冲突客户114改版",
+     "email": "wc114@example.test",
+     "phone": "+86-139-0100-0114",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:54.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0115",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:55.000Z",
+    "data": {
+     "id": "ERP-W-C115",
+     "name": "冲突客户115原版",
+     "email": "wc115@example.test",
+     "phone": "+86-139-0100-0115",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:55.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0115",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:55.000Z",
+    "data": {
+     "id": "ERP-W-C115",
+     "name": "冲突客户115改版",
+     "email": "wc115@example.test",
+     "phone": "+86-139-0100-0115",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:55.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0116",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:56.000Z",
+    "data": {
+     "id": "ERP-W-C116",
+     "name": "冲突客户116原版",
+     "email": "wc116@example.test",
+     "phone": "+86-139-0100-0116",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:56.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0116",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:56.000Z",
+    "data": {
+     "id": "ERP-W-C116",
+     "name": "冲突客户116改版",
+     "email": "wc116@example.test",
+     "phone": "+86-139-0100-0116",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:56.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0117",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:57.000Z",
+    "data": {
+     "id": "ERP-W-C117",
+     "name": "冲突客户117原版",
+     "email": "wc117@example.test",
+     "phone": "+86-139-0100-0117",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:57.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0117",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:57.000Z",
+    "data": {
+     "id": "ERP-W-C117",
+     "name": "冲突客户117改版",
+     "email": "wc117@example.test",
+     "phone": "+86-139-0100-0117",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:57.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0118",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:58.000Z",
+    "data": {
+     "id": "ERP-W-C118",
+     "name": "冲突客户118原版",
+     "email": "wc118@example.test",
+     "phone": "+86-139-0100-0118",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:58.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0118",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:58.000Z",
+    "data": {
+     "id": "ERP-W-C118",
+     "name": "冲突客户118改版",
+     "email": "wc118@example.test",
+     "phone": "+86-139-0100-0118",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:58.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0119",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:01:59.000Z",
+    "data": {
+     "id": "ERP-W-C119",
+     "name": "冲突客户119原版",
+     "email": "wc119@example.test",
+     "phone": "+86-139-0100-0119",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:01:59.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0119",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:01:59.000Z",
+    "data": {
+     "id": "ERP-W-C119",
+     "name": "冲突客户119改版",
+     "email": "wc119@example.test",
+     "phone": "+86-139-0100-0119",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:01:59.000Z"
+    }
+   }
+  },
+  {
+   "base": {
+    "event_id": "EV-CONF-0120",
+    "type": "customer.created",
+    "occurred_at": "2026-12-10T00:02:00.000Z",
+    "data": {
+     "id": "ERP-W-C120",
+     "name": "冲突客户120原版",
+     "email": "wc120@example.test",
+     "phone": "+86-139-0100-0120",
+     "tier": "B",
+     "status": "active",
+     "version": 2,
+     "updated_at": "2026-12-10T00:02:00.000Z"
+    }
+   },
+   "altered": {
+    "event_id": "EV-CONF-0120",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-10T01:02:00.000Z",
+    "data": {
+     "id": "ERP-W-C120",
+     "name": "冲突客户120改版",
+     "email": "wc120@example.test",
+     "phone": "+86-139-0100-0120",
+     "tier": "B",
+     "status": "active",
+     "version": 3,
+     "updated_at": "2026-12-10T01:02:00.000Z"
+    }
+   }
+  }
+ ],
+ "out_of_order": [
+  {
+   "customer_id": "ERP-W-O001",
+   "low": {
+    "event_id": "EV-OOO-0001-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:01.000Z",
+    "data": {
+     "id": "ERP-W-O001",
+     "email": "wo001@example.test",
+     "phone": "+86-139-0200-0001",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户001低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:01.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0001-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:01.000Z",
+    "data": {
+     "id": "ERP-W-O001",
+     "email": "wo001@example.test",
+     "phone": "+86-139-0200-0001",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户001高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:01.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O002",
+   "low": {
+    "event_id": "EV-OOO-0002-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:02.000Z",
+    "data": {
+     "id": "ERP-W-O002",
+     "email": "wo002@example.test",
+     "phone": "+86-139-0200-0002",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户002低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:02.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0002-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:02.000Z",
+    "data": {
+     "id": "ERP-W-O002",
+     "email": "wo002@example.test",
+     "phone": "+86-139-0200-0002",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户002高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:02.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O003",
+   "low": {
+    "event_id": "EV-OOO-0003-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:03.000Z",
+    "data": {
+     "id": "ERP-W-O003",
+     "email": "wo003@example.test",
+     "phone": "+86-139-0200-0003",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户003低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:03.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0003-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:03.000Z",
+    "data": {
+     "id": "ERP-W-O003",
+     "email": "wo003@example.test",
+     "phone": "+86-139-0200-0003",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户003高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:03.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O004",
+   "low": {
+    "event_id": "EV-OOO-0004-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:04.000Z",
+    "data": {
+     "id": "ERP-W-O004",
+     "email": "wo004@example.test",
+     "phone": "+86-139-0200-0004",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户004低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:04.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0004-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:04.000Z",
+    "data": {
+     "id": "ERP-W-O004",
+     "email": "wo004@example.test",
+     "phone": "+86-139-0200-0004",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户004高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:04.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O005",
+   "low": {
+    "event_id": "EV-OOO-0005-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:05.000Z",
+    "data": {
+     "id": "ERP-W-O005",
+     "email": "wo005@example.test",
+     "phone": "+86-139-0200-0005",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户005低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:05.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0005-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:05.000Z",
+    "data": {
+     "id": "ERP-W-O005",
+     "email": "wo005@example.test",
+     "phone": "+86-139-0200-0005",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户005高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:05.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O006",
+   "low": {
+    "event_id": "EV-OOO-0006-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:06.000Z",
+    "data": {
+     "id": "ERP-W-O006",
+     "email": "wo006@example.test",
+     "phone": "+86-139-0200-0006",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户006低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:06.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0006-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:06.000Z",
+    "data": {
+     "id": "ERP-W-O006",
+     "email": "wo006@example.test",
+     "phone": "+86-139-0200-0006",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户006高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:06.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O007",
+   "low": {
+    "event_id": "EV-OOO-0007-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:07.000Z",
+    "data": {
+     "id": "ERP-W-O007",
+     "email": "wo007@example.test",
+     "phone": "+86-139-0200-0007",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户007低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:07.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0007-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:07.000Z",
+    "data": {
+     "id": "ERP-W-O007",
+     "email": "wo007@example.test",
+     "phone": "+86-139-0200-0007",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户007高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:07.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O008",
+   "low": {
+    "event_id": "EV-OOO-0008-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:08.000Z",
+    "data": {
+     "id": "ERP-W-O008",
+     "email": "wo008@example.test",
+     "phone": "+86-139-0200-0008",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户008低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:08.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0008-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:08.000Z",
+    "data": {
+     "id": "ERP-W-O008",
+     "email": "wo008@example.test",
+     "phone": "+86-139-0200-0008",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户008高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:08.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O009",
+   "low": {
+    "event_id": "EV-OOO-0009-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:09.000Z",
+    "data": {
+     "id": "ERP-W-O009",
+     "email": "wo009@example.test",
+     "phone": "+86-139-0200-0009",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户009低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:09.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0009-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:09.000Z",
+    "data": {
+     "id": "ERP-W-O009",
+     "email": "wo009@example.test",
+     "phone": "+86-139-0200-0009",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户009高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:09.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O010",
+   "low": {
+    "event_id": "EV-OOO-0010-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:10.000Z",
+    "data": {
+     "id": "ERP-W-O010",
+     "email": "wo010@example.test",
+     "phone": "+86-139-0200-0010",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户010低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:10.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0010-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:10.000Z",
+    "data": {
+     "id": "ERP-W-O010",
+     "email": "wo010@example.test",
+     "phone": "+86-139-0200-0010",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户010高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:10.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O011",
+   "low": {
+    "event_id": "EV-OOO-0011-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:11.000Z",
+    "data": {
+     "id": "ERP-W-O011",
+     "email": "wo011@example.test",
+     "phone": "+86-139-0200-0011",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户011低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:11.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0011-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:11.000Z",
+    "data": {
+     "id": "ERP-W-O011",
+     "email": "wo011@example.test",
+     "phone": "+86-139-0200-0011",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户011高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:11.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O012",
+   "low": {
+    "event_id": "EV-OOO-0012-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:12.000Z",
+    "data": {
+     "id": "ERP-W-O012",
+     "email": "wo012@example.test",
+     "phone": "+86-139-0200-0012",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户012低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:12.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0012-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:12.000Z",
+    "data": {
+     "id": "ERP-W-O012",
+     "email": "wo012@example.test",
+     "phone": "+86-139-0200-0012",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户012高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:12.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O013",
+   "low": {
+    "event_id": "EV-OOO-0013-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:13.000Z",
+    "data": {
+     "id": "ERP-W-O013",
+     "email": "wo013@example.test",
+     "phone": "+86-139-0200-0013",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户013低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:13.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0013-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:13.000Z",
+    "data": {
+     "id": "ERP-W-O013",
+     "email": "wo013@example.test",
+     "phone": "+86-139-0200-0013",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户013高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:13.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O014",
+   "low": {
+    "event_id": "EV-OOO-0014-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:14.000Z",
+    "data": {
+     "id": "ERP-W-O014",
+     "email": "wo014@example.test",
+     "phone": "+86-139-0200-0014",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户014低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:14.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0014-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:14.000Z",
+    "data": {
+     "id": "ERP-W-O014",
+     "email": "wo014@example.test",
+     "phone": "+86-139-0200-0014",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户014高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:14.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O015",
+   "low": {
+    "event_id": "EV-OOO-0015-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:15.000Z",
+    "data": {
+     "id": "ERP-W-O015",
+     "email": "wo015@example.test",
+     "phone": "+86-139-0200-0015",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户015低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:15.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0015-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:15.000Z",
+    "data": {
+     "id": "ERP-W-O015",
+     "email": "wo015@example.test",
+     "phone": "+86-139-0200-0015",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户015高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:15.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O016",
+   "low": {
+    "event_id": "EV-OOO-0016-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:16.000Z",
+    "data": {
+     "id": "ERP-W-O016",
+     "email": "wo016@example.test",
+     "phone": "+86-139-0200-0016",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户016低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:16.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0016-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:16.000Z",
+    "data": {
+     "id": "ERP-W-O016",
+     "email": "wo016@example.test",
+     "phone": "+86-139-0200-0016",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户016高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:16.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O017",
+   "low": {
+    "event_id": "EV-OOO-0017-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:17.000Z",
+    "data": {
+     "id": "ERP-W-O017",
+     "email": "wo017@example.test",
+     "phone": "+86-139-0200-0017",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户017低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:17.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0017-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:17.000Z",
+    "data": {
+     "id": "ERP-W-O017",
+     "email": "wo017@example.test",
+     "phone": "+86-139-0200-0017",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户017高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:17.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O018",
+   "low": {
+    "event_id": "EV-OOO-0018-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:18.000Z",
+    "data": {
+     "id": "ERP-W-O018",
+     "email": "wo018@example.test",
+     "phone": "+86-139-0200-0018",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户018低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:18.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0018-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:18.000Z",
+    "data": {
+     "id": "ERP-W-O018",
+     "email": "wo018@example.test",
+     "phone": "+86-139-0200-0018",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户018高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:18.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O019",
+   "low": {
+    "event_id": "EV-OOO-0019-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:19.000Z",
+    "data": {
+     "id": "ERP-W-O019",
+     "email": "wo019@example.test",
+     "phone": "+86-139-0200-0019",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户019低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:19.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0019-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:19.000Z",
+    "data": {
+     "id": "ERP-W-O019",
+     "email": "wo019@example.test",
+     "phone": "+86-139-0200-0019",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户019高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:19.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O020",
+   "low": {
+    "event_id": "EV-OOO-0020-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:20.000Z",
+    "data": {
+     "id": "ERP-W-O020",
+     "email": "wo020@example.test",
+     "phone": "+86-139-0200-0020",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户020低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:20.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0020-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:20.000Z",
+    "data": {
+     "id": "ERP-W-O020",
+     "email": "wo020@example.test",
+     "phone": "+86-139-0200-0020",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户020高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:20.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O021",
+   "low": {
+    "event_id": "EV-OOO-0021-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:21.000Z",
+    "data": {
+     "id": "ERP-W-O021",
+     "email": "wo021@example.test",
+     "phone": "+86-139-0200-0021",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户021低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:21.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0021-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:21.000Z",
+    "data": {
+     "id": "ERP-W-O021",
+     "email": "wo021@example.test",
+     "phone": "+86-139-0200-0021",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户021高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:21.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O022",
+   "low": {
+    "event_id": "EV-OOO-0022-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:22.000Z",
+    "data": {
+     "id": "ERP-W-O022",
+     "email": "wo022@example.test",
+     "phone": "+86-139-0200-0022",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户022低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:22.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0022-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:22.000Z",
+    "data": {
+     "id": "ERP-W-O022",
+     "email": "wo022@example.test",
+     "phone": "+86-139-0200-0022",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户022高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:22.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O023",
+   "low": {
+    "event_id": "EV-OOO-0023-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:23.000Z",
+    "data": {
+     "id": "ERP-W-O023",
+     "email": "wo023@example.test",
+     "phone": "+86-139-0200-0023",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户023低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:23.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0023-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:23.000Z",
+    "data": {
+     "id": "ERP-W-O023",
+     "email": "wo023@example.test",
+     "phone": "+86-139-0200-0023",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户023高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:23.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O024",
+   "low": {
+    "event_id": "EV-OOO-0024-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:24.000Z",
+    "data": {
+     "id": "ERP-W-O024",
+     "email": "wo024@example.test",
+     "phone": "+86-139-0200-0024",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户024低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:24.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0024-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:24.000Z",
+    "data": {
+     "id": "ERP-W-O024",
+     "email": "wo024@example.test",
+     "phone": "+86-139-0200-0024",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户024高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:24.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O025",
+   "low": {
+    "event_id": "EV-OOO-0025-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:25.000Z",
+    "data": {
+     "id": "ERP-W-O025",
+     "email": "wo025@example.test",
+     "phone": "+86-139-0200-0025",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户025低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:25.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0025-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:25.000Z",
+    "data": {
+     "id": "ERP-W-O025",
+     "email": "wo025@example.test",
+     "phone": "+86-139-0200-0025",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户025高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:25.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O026",
+   "low": {
+    "event_id": "EV-OOO-0026-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:26.000Z",
+    "data": {
+     "id": "ERP-W-O026",
+     "email": "wo026@example.test",
+     "phone": "+86-139-0200-0026",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户026低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:26.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0026-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:26.000Z",
+    "data": {
+     "id": "ERP-W-O026",
+     "email": "wo026@example.test",
+     "phone": "+86-139-0200-0026",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户026高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:26.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O027",
+   "low": {
+    "event_id": "EV-OOO-0027-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:27.000Z",
+    "data": {
+     "id": "ERP-W-O027",
+     "email": "wo027@example.test",
+     "phone": "+86-139-0200-0027",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户027低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:27.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0027-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:27.000Z",
+    "data": {
+     "id": "ERP-W-O027",
+     "email": "wo027@example.test",
+     "phone": "+86-139-0200-0027",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户027高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:27.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O028",
+   "low": {
+    "event_id": "EV-OOO-0028-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:28.000Z",
+    "data": {
+     "id": "ERP-W-O028",
+     "email": "wo028@example.test",
+     "phone": "+86-139-0200-0028",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户028低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:28.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0028-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:28.000Z",
+    "data": {
+     "id": "ERP-W-O028",
+     "email": "wo028@example.test",
+     "phone": "+86-139-0200-0028",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户028高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:28.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O029",
+   "low": {
+    "event_id": "EV-OOO-0029-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:29.000Z",
+    "data": {
+     "id": "ERP-W-O029",
+     "email": "wo029@example.test",
+     "phone": "+86-139-0200-0029",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户029低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:29.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0029-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:29.000Z",
+    "data": {
+     "id": "ERP-W-O029",
+     "email": "wo029@example.test",
+     "phone": "+86-139-0200-0029",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户029高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:29.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O030",
+   "low": {
+    "event_id": "EV-OOO-0030-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:30.000Z",
+    "data": {
+     "id": "ERP-W-O030",
+     "email": "wo030@example.test",
+     "phone": "+86-139-0200-0030",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户030低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:30.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0030-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:30.000Z",
+    "data": {
+     "id": "ERP-W-O030",
+     "email": "wo030@example.test",
+     "phone": "+86-139-0200-0030",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户030高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:30.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O031",
+   "low": {
+    "event_id": "EV-OOO-0031-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:31.000Z",
+    "data": {
+     "id": "ERP-W-O031",
+     "email": "wo031@example.test",
+     "phone": "+86-139-0200-0031",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户031低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:31.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0031-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:31.000Z",
+    "data": {
+     "id": "ERP-W-O031",
+     "email": "wo031@example.test",
+     "phone": "+86-139-0200-0031",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户031高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:31.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O032",
+   "low": {
+    "event_id": "EV-OOO-0032-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:32.000Z",
+    "data": {
+     "id": "ERP-W-O032",
+     "email": "wo032@example.test",
+     "phone": "+86-139-0200-0032",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户032低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:32.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0032-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:32.000Z",
+    "data": {
+     "id": "ERP-W-O032",
+     "email": "wo032@example.test",
+     "phone": "+86-139-0200-0032",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户032高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:32.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O033",
+   "low": {
+    "event_id": "EV-OOO-0033-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:33.000Z",
+    "data": {
+     "id": "ERP-W-O033",
+     "email": "wo033@example.test",
+     "phone": "+86-139-0200-0033",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户033低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:33.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0033-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:33.000Z",
+    "data": {
+     "id": "ERP-W-O033",
+     "email": "wo033@example.test",
+     "phone": "+86-139-0200-0033",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户033高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:33.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O034",
+   "low": {
+    "event_id": "EV-OOO-0034-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:34.000Z",
+    "data": {
+     "id": "ERP-W-O034",
+     "email": "wo034@example.test",
+     "phone": "+86-139-0200-0034",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户034低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:34.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0034-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:34.000Z",
+    "data": {
+     "id": "ERP-W-O034",
+     "email": "wo034@example.test",
+     "phone": "+86-139-0200-0034",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户034高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:34.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O035",
+   "low": {
+    "event_id": "EV-OOO-0035-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:35.000Z",
+    "data": {
+     "id": "ERP-W-O035",
+     "email": "wo035@example.test",
+     "phone": "+86-139-0200-0035",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户035低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:35.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0035-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:35.000Z",
+    "data": {
+     "id": "ERP-W-O035",
+     "email": "wo035@example.test",
+     "phone": "+86-139-0200-0035",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户035高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:35.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O036",
+   "low": {
+    "event_id": "EV-OOO-0036-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:36.000Z",
+    "data": {
+     "id": "ERP-W-O036",
+     "email": "wo036@example.test",
+     "phone": "+86-139-0200-0036",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户036低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:36.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0036-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:36.000Z",
+    "data": {
+     "id": "ERP-W-O036",
+     "email": "wo036@example.test",
+     "phone": "+86-139-0200-0036",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户036高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:36.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O037",
+   "low": {
+    "event_id": "EV-OOO-0037-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:37.000Z",
+    "data": {
+     "id": "ERP-W-O037",
+     "email": "wo037@example.test",
+     "phone": "+86-139-0200-0037",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户037低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:37.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0037-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:37.000Z",
+    "data": {
+     "id": "ERP-W-O037",
+     "email": "wo037@example.test",
+     "phone": "+86-139-0200-0037",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户037高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:37.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O038",
+   "low": {
+    "event_id": "EV-OOO-0038-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:38.000Z",
+    "data": {
+     "id": "ERP-W-O038",
+     "email": "wo038@example.test",
+     "phone": "+86-139-0200-0038",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户038低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:38.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0038-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:38.000Z",
+    "data": {
+     "id": "ERP-W-O038",
+     "email": "wo038@example.test",
+     "phone": "+86-139-0200-0038",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户038高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:38.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O039",
+   "low": {
+    "event_id": "EV-OOO-0039-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:39.000Z",
+    "data": {
+     "id": "ERP-W-O039",
+     "email": "wo039@example.test",
+     "phone": "+86-139-0200-0039",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户039低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:39.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0039-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:39.000Z",
+    "data": {
+     "id": "ERP-W-O039",
+     "email": "wo039@example.test",
+     "phone": "+86-139-0200-0039",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户039高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:39.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O040",
+   "low": {
+    "event_id": "EV-OOO-0040-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:40.000Z",
+    "data": {
+     "id": "ERP-W-O040",
+     "email": "wo040@example.test",
+     "phone": "+86-139-0200-0040",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户040低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:40.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0040-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:40.000Z",
+    "data": {
+     "id": "ERP-W-O040",
+     "email": "wo040@example.test",
+     "phone": "+86-139-0200-0040",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户040高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:40.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O041",
+   "low": {
+    "event_id": "EV-OOO-0041-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:41.000Z",
+    "data": {
+     "id": "ERP-W-O041",
+     "email": "wo041@example.test",
+     "phone": "+86-139-0200-0041",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户041低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:41.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0041-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:41.000Z",
+    "data": {
+     "id": "ERP-W-O041",
+     "email": "wo041@example.test",
+     "phone": "+86-139-0200-0041",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户041高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:41.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O042",
+   "low": {
+    "event_id": "EV-OOO-0042-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:42.000Z",
+    "data": {
+     "id": "ERP-W-O042",
+     "email": "wo042@example.test",
+     "phone": "+86-139-0200-0042",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户042低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:42.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0042-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:42.000Z",
+    "data": {
+     "id": "ERP-W-O042",
+     "email": "wo042@example.test",
+     "phone": "+86-139-0200-0042",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户042高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:42.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O043",
+   "low": {
+    "event_id": "EV-OOO-0043-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:43.000Z",
+    "data": {
+     "id": "ERP-W-O043",
+     "email": "wo043@example.test",
+     "phone": "+86-139-0200-0043",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户043低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:43.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0043-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:43.000Z",
+    "data": {
+     "id": "ERP-W-O043",
+     "email": "wo043@example.test",
+     "phone": "+86-139-0200-0043",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户043高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:43.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O044",
+   "low": {
+    "event_id": "EV-OOO-0044-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:44.000Z",
+    "data": {
+     "id": "ERP-W-O044",
+     "email": "wo044@example.test",
+     "phone": "+86-139-0200-0044",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户044低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:44.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0044-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:44.000Z",
+    "data": {
+     "id": "ERP-W-O044",
+     "email": "wo044@example.test",
+     "phone": "+86-139-0200-0044",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户044高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:44.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O045",
+   "low": {
+    "event_id": "EV-OOO-0045-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:45.000Z",
+    "data": {
+     "id": "ERP-W-O045",
+     "email": "wo045@example.test",
+     "phone": "+86-139-0200-0045",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户045低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:45.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0045-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:45.000Z",
+    "data": {
+     "id": "ERP-W-O045",
+     "email": "wo045@example.test",
+     "phone": "+86-139-0200-0045",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户045高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:45.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O046",
+   "low": {
+    "event_id": "EV-OOO-0046-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:46.000Z",
+    "data": {
+     "id": "ERP-W-O046",
+     "email": "wo046@example.test",
+     "phone": "+86-139-0200-0046",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户046低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:46.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0046-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:46.000Z",
+    "data": {
+     "id": "ERP-W-O046",
+     "email": "wo046@example.test",
+     "phone": "+86-139-0200-0046",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户046高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:46.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O047",
+   "low": {
+    "event_id": "EV-OOO-0047-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:47.000Z",
+    "data": {
+     "id": "ERP-W-O047",
+     "email": "wo047@example.test",
+     "phone": "+86-139-0200-0047",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户047低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:47.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0047-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:47.000Z",
+    "data": {
+     "id": "ERP-W-O047",
+     "email": "wo047@example.test",
+     "phone": "+86-139-0200-0047",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户047高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:47.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O048",
+   "low": {
+    "event_id": "EV-OOO-0048-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:48.000Z",
+    "data": {
+     "id": "ERP-W-O048",
+     "email": "wo048@example.test",
+     "phone": "+86-139-0200-0048",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户048低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:48.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0048-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:48.000Z",
+    "data": {
+     "id": "ERP-W-O048",
+     "email": "wo048@example.test",
+     "phone": "+86-139-0200-0048",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户048高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:48.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O049",
+   "low": {
+    "event_id": "EV-OOO-0049-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:49.000Z",
+    "data": {
+     "id": "ERP-W-O049",
+     "email": "wo049@example.test",
+     "phone": "+86-139-0200-0049",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户049低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:49.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0049-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:49.000Z",
+    "data": {
+     "id": "ERP-W-O049",
+     "email": "wo049@example.test",
+     "phone": "+86-139-0200-0049",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户049高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:49.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O050",
+   "low": {
+    "event_id": "EV-OOO-0050-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:50.000Z",
+    "data": {
+     "id": "ERP-W-O050",
+     "email": "wo050@example.test",
+     "phone": "+86-139-0200-0050",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户050低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:50.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0050-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:50.000Z",
+    "data": {
+     "id": "ERP-W-O050",
+     "email": "wo050@example.test",
+     "phone": "+86-139-0200-0050",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户050高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:50.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O051",
+   "low": {
+    "event_id": "EV-OOO-0051-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:51.000Z",
+    "data": {
+     "id": "ERP-W-O051",
+     "email": "wo051@example.test",
+     "phone": "+86-139-0200-0051",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户051低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:51.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0051-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:51.000Z",
+    "data": {
+     "id": "ERP-W-O051",
+     "email": "wo051@example.test",
+     "phone": "+86-139-0200-0051",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户051高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:51.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O052",
+   "low": {
+    "event_id": "EV-OOO-0052-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:52.000Z",
+    "data": {
+     "id": "ERP-W-O052",
+     "email": "wo052@example.test",
+     "phone": "+86-139-0200-0052",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户052低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:52.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0052-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:52.000Z",
+    "data": {
+     "id": "ERP-W-O052",
+     "email": "wo052@example.test",
+     "phone": "+86-139-0200-0052",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户052高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:52.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O053",
+   "low": {
+    "event_id": "EV-OOO-0053-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:53.000Z",
+    "data": {
+     "id": "ERP-W-O053",
+     "email": "wo053@example.test",
+     "phone": "+86-139-0200-0053",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户053低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:53.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0053-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:53.000Z",
+    "data": {
+     "id": "ERP-W-O053",
+     "email": "wo053@example.test",
+     "phone": "+86-139-0200-0053",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户053高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:53.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O054",
+   "low": {
+    "event_id": "EV-OOO-0054-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:54.000Z",
+    "data": {
+     "id": "ERP-W-O054",
+     "email": "wo054@example.test",
+     "phone": "+86-139-0200-0054",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户054低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:54.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0054-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:54.000Z",
+    "data": {
+     "id": "ERP-W-O054",
+     "email": "wo054@example.test",
+     "phone": "+86-139-0200-0054",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户054高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:54.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O055",
+   "low": {
+    "event_id": "EV-OOO-0055-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:55.000Z",
+    "data": {
+     "id": "ERP-W-O055",
+     "email": "wo055@example.test",
+     "phone": "+86-139-0200-0055",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户055低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:55.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0055-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:55.000Z",
+    "data": {
+     "id": "ERP-W-O055",
+     "email": "wo055@example.test",
+     "phone": "+86-139-0200-0055",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户055高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:55.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O056",
+   "low": {
+    "event_id": "EV-OOO-0056-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:56.000Z",
+    "data": {
+     "id": "ERP-W-O056",
+     "email": "wo056@example.test",
+     "phone": "+86-139-0200-0056",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户056低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:56.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0056-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:56.000Z",
+    "data": {
+     "id": "ERP-W-O056",
+     "email": "wo056@example.test",
+     "phone": "+86-139-0200-0056",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户056高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:56.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O057",
+   "low": {
+    "event_id": "EV-OOO-0057-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:57.000Z",
+    "data": {
+     "id": "ERP-W-O057",
+     "email": "wo057@example.test",
+     "phone": "+86-139-0200-0057",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户057低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:57.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0057-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:57.000Z",
+    "data": {
+     "id": "ERP-W-O057",
+     "email": "wo057@example.test",
+     "phone": "+86-139-0200-0057",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户057高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:57.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O058",
+   "low": {
+    "event_id": "EV-OOO-0058-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:58.000Z",
+    "data": {
+     "id": "ERP-W-O058",
+     "email": "wo058@example.test",
+     "phone": "+86-139-0200-0058",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户058低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:58.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0058-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:58.000Z",
+    "data": {
+     "id": "ERP-W-O058",
+     "email": "wo058@example.test",
+     "phone": "+86-139-0200-0058",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户058高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:58.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O059",
+   "low": {
+    "event_id": "EV-OOO-0059-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:00:59.000Z",
+    "data": {
+     "id": "ERP-W-O059",
+     "email": "wo059@example.test",
+     "phone": "+86-139-0200-0059",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户059低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:00:59.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0059-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:00:59.000Z",
+    "data": {
+     "id": "ERP-W-O059",
+     "email": "wo059@example.test",
+     "phone": "+86-139-0200-0059",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户059高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:00:59.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O060",
+   "low": {
+    "event_id": "EV-OOO-0060-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:00.000Z",
+    "data": {
+     "id": "ERP-W-O060",
+     "email": "wo060@example.test",
+     "phone": "+86-139-0200-0060",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户060低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:00.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0060-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:00.000Z",
+    "data": {
+     "id": "ERP-W-O060",
+     "email": "wo060@example.test",
+     "phone": "+86-139-0200-0060",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户060高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:00.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O061",
+   "low": {
+    "event_id": "EV-OOO-0061-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:01.000Z",
+    "data": {
+     "id": "ERP-W-O061",
+     "email": "wo061@example.test",
+     "phone": "+86-139-0200-0061",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户061低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:01.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0061-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:01.000Z",
+    "data": {
+     "id": "ERP-W-O061",
+     "email": "wo061@example.test",
+     "phone": "+86-139-0200-0061",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户061高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:01.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O062",
+   "low": {
+    "event_id": "EV-OOO-0062-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:02.000Z",
+    "data": {
+     "id": "ERP-W-O062",
+     "email": "wo062@example.test",
+     "phone": "+86-139-0200-0062",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户062低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:02.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0062-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:02.000Z",
+    "data": {
+     "id": "ERP-W-O062",
+     "email": "wo062@example.test",
+     "phone": "+86-139-0200-0062",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户062高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:02.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O063",
+   "low": {
+    "event_id": "EV-OOO-0063-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:03.000Z",
+    "data": {
+     "id": "ERP-W-O063",
+     "email": "wo063@example.test",
+     "phone": "+86-139-0200-0063",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户063低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:03.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0063-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:03.000Z",
+    "data": {
+     "id": "ERP-W-O063",
+     "email": "wo063@example.test",
+     "phone": "+86-139-0200-0063",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户063高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:03.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O064",
+   "low": {
+    "event_id": "EV-OOO-0064-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:04.000Z",
+    "data": {
+     "id": "ERP-W-O064",
+     "email": "wo064@example.test",
+     "phone": "+86-139-0200-0064",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户064低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:04.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0064-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:04.000Z",
+    "data": {
+     "id": "ERP-W-O064",
+     "email": "wo064@example.test",
+     "phone": "+86-139-0200-0064",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户064高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:04.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O065",
+   "low": {
+    "event_id": "EV-OOO-0065-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:05.000Z",
+    "data": {
+     "id": "ERP-W-O065",
+     "email": "wo065@example.test",
+     "phone": "+86-139-0200-0065",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户065低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:05.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0065-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:05.000Z",
+    "data": {
+     "id": "ERP-W-O065",
+     "email": "wo065@example.test",
+     "phone": "+86-139-0200-0065",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户065高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:05.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O066",
+   "low": {
+    "event_id": "EV-OOO-0066-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:06.000Z",
+    "data": {
+     "id": "ERP-W-O066",
+     "email": "wo066@example.test",
+     "phone": "+86-139-0200-0066",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户066低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:06.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0066-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:06.000Z",
+    "data": {
+     "id": "ERP-W-O066",
+     "email": "wo066@example.test",
+     "phone": "+86-139-0200-0066",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户066高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:06.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O067",
+   "low": {
+    "event_id": "EV-OOO-0067-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:07.000Z",
+    "data": {
+     "id": "ERP-W-O067",
+     "email": "wo067@example.test",
+     "phone": "+86-139-0200-0067",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户067低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:07.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0067-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:07.000Z",
+    "data": {
+     "id": "ERP-W-O067",
+     "email": "wo067@example.test",
+     "phone": "+86-139-0200-0067",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户067高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:07.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O068",
+   "low": {
+    "event_id": "EV-OOO-0068-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:08.000Z",
+    "data": {
+     "id": "ERP-W-O068",
+     "email": "wo068@example.test",
+     "phone": "+86-139-0200-0068",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户068低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:08.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0068-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:08.000Z",
+    "data": {
+     "id": "ERP-W-O068",
+     "email": "wo068@example.test",
+     "phone": "+86-139-0200-0068",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户068高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:08.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O069",
+   "low": {
+    "event_id": "EV-OOO-0069-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:09.000Z",
+    "data": {
+     "id": "ERP-W-O069",
+     "email": "wo069@example.test",
+     "phone": "+86-139-0200-0069",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户069低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:09.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0069-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:09.000Z",
+    "data": {
+     "id": "ERP-W-O069",
+     "email": "wo069@example.test",
+     "phone": "+86-139-0200-0069",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户069高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:09.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O070",
+   "low": {
+    "event_id": "EV-OOO-0070-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:10.000Z",
+    "data": {
+     "id": "ERP-W-O070",
+     "email": "wo070@example.test",
+     "phone": "+86-139-0200-0070",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户070低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:10.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0070-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:10.000Z",
+    "data": {
+     "id": "ERP-W-O070",
+     "email": "wo070@example.test",
+     "phone": "+86-139-0200-0070",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户070高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:10.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O071",
+   "low": {
+    "event_id": "EV-OOO-0071-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:11.000Z",
+    "data": {
+     "id": "ERP-W-O071",
+     "email": "wo071@example.test",
+     "phone": "+86-139-0200-0071",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户071低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:11.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0071-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:11.000Z",
+    "data": {
+     "id": "ERP-W-O071",
+     "email": "wo071@example.test",
+     "phone": "+86-139-0200-0071",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户071高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:11.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O072",
+   "low": {
+    "event_id": "EV-OOO-0072-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:12.000Z",
+    "data": {
+     "id": "ERP-W-O072",
+     "email": "wo072@example.test",
+     "phone": "+86-139-0200-0072",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户072低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:12.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0072-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:12.000Z",
+    "data": {
+     "id": "ERP-W-O072",
+     "email": "wo072@example.test",
+     "phone": "+86-139-0200-0072",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户072高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:12.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O073",
+   "low": {
+    "event_id": "EV-OOO-0073-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:13.000Z",
+    "data": {
+     "id": "ERP-W-O073",
+     "email": "wo073@example.test",
+     "phone": "+86-139-0200-0073",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户073低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:13.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0073-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:13.000Z",
+    "data": {
+     "id": "ERP-W-O073",
+     "email": "wo073@example.test",
+     "phone": "+86-139-0200-0073",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户073高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:13.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O074",
+   "low": {
+    "event_id": "EV-OOO-0074-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:14.000Z",
+    "data": {
+     "id": "ERP-W-O074",
+     "email": "wo074@example.test",
+     "phone": "+86-139-0200-0074",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户074低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:14.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0074-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:14.000Z",
+    "data": {
+     "id": "ERP-W-O074",
+     "email": "wo074@example.test",
+     "phone": "+86-139-0200-0074",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户074高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:14.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O075",
+   "low": {
+    "event_id": "EV-OOO-0075-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:15.000Z",
+    "data": {
+     "id": "ERP-W-O075",
+     "email": "wo075@example.test",
+     "phone": "+86-139-0200-0075",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户075低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:15.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0075-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:15.000Z",
+    "data": {
+     "id": "ERP-W-O075",
+     "email": "wo075@example.test",
+     "phone": "+86-139-0200-0075",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户075高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:15.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O076",
+   "low": {
+    "event_id": "EV-OOO-0076-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:16.000Z",
+    "data": {
+     "id": "ERP-W-O076",
+     "email": "wo076@example.test",
+     "phone": "+86-139-0200-0076",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户076低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:16.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0076-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:16.000Z",
+    "data": {
+     "id": "ERP-W-O076",
+     "email": "wo076@example.test",
+     "phone": "+86-139-0200-0076",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户076高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:16.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O077",
+   "low": {
+    "event_id": "EV-OOO-0077-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:17.000Z",
+    "data": {
+     "id": "ERP-W-O077",
+     "email": "wo077@example.test",
+     "phone": "+86-139-0200-0077",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户077低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:17.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0077-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:17.000Z",
+    "data": {
+     "id": "ERP-W-O077",
+     "email": "wo077@example.test",
+     "phone": "+86-139-0200-0077",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户077高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:17.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O078",
+   "low": {
+    "event_id": "EV-OOO-0078-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:18.000Z",
+    "data": {
+     "id": "ERP-W-O078",
+     "email": "wo078@example.test",
+     "phone": "+86-139-0200-0078",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户078低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:18.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0078-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:18.000Z",
+    "data": {
+     "id": "ERP-W-O078",
+     "email": "wo078@example.test",
+     "phone": "+86-139-0200-0078",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户078高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:18.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O079",
+   "low": {
+    "event_id": "EV-OOO-0079-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:19.000Z",
+    "data": {
+     "id": "ERP-W-O079",
+     "email": "wo079@example.test",
+     "phone": "+86-139-0200-0079",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户079低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:19.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0079-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:19.000Z",
+    "data": {
+     "id": "ERP-W-O079",
+     "email": "wo079@example.test",
+     "phone": "+86-139-0200-0079",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户079高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:19.000Z"
+    }
+   }
+  },
+  {
+   "customer_id": "ERP-W-O080",
+   "low": {
+    "event_id": "EV-OOO-0080-L",
+    "type": "customer.created",
+    "occurred_at": "2026-12-11T00:01:20.000Z",
+    "data": {
+     "id": "ERP-W-O080",
+     "email": "wo080@example.test",
+     "phone": "+86-139-0200-0080",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户080低版",
+     "version": 2,
+     "updated_at": "2026-12-11T00:01:20.000Z"
+    }
+   },
+   "high": {
+    "event_id": "EV-OOO-0080-H",
+    "type": "customer.updated",
+    "occurred_at": "2026-12-11T02:01:20.000Z",
+    "data": {
+     "id": "ERP-W-O080",
+     "email": "wo080@example.test",
+     "phone": "+86-139-0200-0080",
+     "tier": "A",
+     "status": "active",
+     "name": "乱序客户080高版",
+     "version": 5,
+     "updated_at": "2026-12-11T02:01:20.000Z"
+    }
+   }
+  }
+ ]
+}

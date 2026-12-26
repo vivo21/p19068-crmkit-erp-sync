@@ -1,0 +1,32 @@
+{
+  "name": "crmkit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.mjs",
+    "mock-erp": "node mock-erp/server.js --port=8146",
+    "server": "node server.js --port=8147",
+    "server:ts": "tsx server.ts --port=8147",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts --reporter=verbose",
+    "web:build": "npm --prefix web ci && npm --prefix web run build"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.0",
+    "@types/node": "22.10.2",
+    "@types/pg": "8.11.10",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "jsdom": "25.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  }
+}
