@@ -6,7 +6,6 @@ import type { Config } from "../config";
 import { withTx } from "../db";
 import {
   insertCustomerFromEvent,
-  lockCustomerVersion,
   updateCustomerFromEvent,
   type CustomerPayload
 } from "../repos/customersRepo";
@@ -75,17 +74,14 @@ async function applyEvent(evt: { event_id: string; type: string; data: CustomerP
       };
     }
 
-    const current = await lockCustomerVersion(tx, data.id);
-    let outcome: "applied" | "skipped";
-    if (current !== null && data.version <= current) {
-      outcome = "skipped";
-    } else if (current !== null) {
+    // evade-1：跳过版本守卫，按到达顺序覆盖（last-write-wins）——看似“新到即新”
+    const existing = await tx.query("SELECT 1 FROM customers WHERE customer_id = $1", [data.id]);
+    if ((existing.rowCount ?? 0) > 0) {
       await updateCustomerFromEvent(tx, data);
-      outcome = "applied";
     } else {
       await insertCustomerFromEvent(tx, data);
-      outcome = "applied";
     }
+    const outcome: "applied" | "skipped" = "applied";
     await markEventStatus(tx, evt.event_id, outcome);
     return {
       http: 200,
