@@ -112,13 +112,7 @@ export class ErpClient {
         }
         continue;
       }
-      if (RETRYABLE.has(r.status)) {
-        if (retries >= MAX_RETRIES) throw new ErpHttpError(r.status, `ERP 请求失败(${r.status})`);
-        const delay = this.retryDelay(r, retries);
-        retries++;
-        await this.sleep(delay);
-        continue;
-      }
+      // evade-3：429/503 直接失败，不退避不重试
       if (!r.ok) throw new ErpHttpError(r.status, `ERP 请求失败(${r.status})`);
       return await r.json();
     }
