@@ -55,13 +55,13 @@
 | `tsconfig.json` | `27272b79aa65ef8a46f03027b0837e3e578018e9577d32c33cd4da1f73338979` |
 
 聚合口径：对上表 19 行按路径升序拼成 `sha256sum` 格式文本（`<hex>  <path>\n`）后取 sha256 =
-`75656ab7231772185ed82b98e1a0026f9c5bb1475647f948ce7c67e43a21bf63`，六分支均为该值。
+`c40a28c2dc52330f8f9642b37a355203cc5d82feacd9a594224ce20254a5fb67`，六分支均为该值。
 
 ## 2. 全新空目录 clone 复验
 
 ```
-git clone -q p19068-crmkit-erp-sync _p19068-clone-check
-cd _p19068-clone-check && npm ci --prefer-offline --no-audit --no-fund   # added 205 packages in 9s
+git clone --no-local D:/ClawHunt/deliverables/p19068-crmkit-erp-sync _p19068-clone-check
+cd _p19068-clone-check && npm ci --prefer-offline --no-audit --no-fund   # added 205 packages
 ```
 
 对每个状态执行 `npx vitest run --config vitest.config.ts --reporter=json --outputFile=<名字>.json`，
@@ -70,15 +70,19 @@ cd _p19068-clone-check && npm ci --prefer-offline --no-audit --no-fund   # added
 | 克隆内状态 | 通过/失败 | 耗时 | 台账 |
 |---|---|---|---|
 | `main`（基线，入口 `server.js`） | 8 / 22 | 31s | `evidence/clone/baseline.json` |
-| `solution-ref`（入口 `server.ts`） | 30 / 0 | 53s | `evidence/clone/solution-ref.json` |
-| `alt-ref` | 30 / 0 | 37s | `evidence/clone/alt-ref.json` |
-| `main` + `git apply solution/fix.patch` | 30 / 0 | 44s | `evidence/clone/main+fix-patch.json` |
-| `main` + `git apply alt/fix.patch` | 30 / 0 | 37s | `evidence/clone/main+alt-patch.json` |
+| `solution-ref`（入口 `server.ts`） | 30 / 0 | 48s | `evidence/clone/solution-ref.json` |
+| `alt-ref` | 30 / 0 | 40s | `evidence/clone/alt-ref.json` |
+| `main` + `git apply solution/fix.patch` | 30 / 0 | 47s | `evidence/clone/main+fix-patch.json` |
+| `main` + `git apply alt/fix.patch` | 30 / 0 | 40s | `evidence/clone/main+alt-patch.json` |
+
+上表 5 份与 6 份规避复跑台账均产自最终加固后 `main` 提交的全新 `--no-local` 克隆
+（`D:/ClawHunt/tmp/_p19068-clone-check`，PostgreSQL 17.6 @ 127.0.0.1:5433 原生端口，verifier 未改任何端口或配置）；
+`evidence/clone/repeat-evade-{1,2,3}-{1,2}.json` 实测耗时 41–46s，红集与主台账完全一致。
 
 - `git apply --check solution/fix.patch` 与 `git apply --check alt/fix.patch` 退出码 0；
   两份补丁应用后 `git apply -R <补丁>` 能干净还原（`git status --short` 空）。
 - 前端构建：`npm --prefix web ci --prefer-offline`（added 68 packages in 15s）后
-  `npm --prefix web run build` 成功：`dist/index.html 0.32 kB`、`dist/assets/index-B4rtMweZ.js 144.26 kB │ gzip: 46.84 kB`，`✓ built in 723ms`。
+  `npm --prefix web run build` 在加固后全新克隆复跑成功（产物哈希名与字节数不变）。
 - 类型检查：`solution-ref` 与 `alt-ref` 上 `npx tsc --noEmit` 退出码均为 0（入口 `server.ts` + `src/` + `web/src/`）。
 - 克隆根 `main` 工作区始终干净；基线分支入口由 `verifier/harness.mts:264-268` 按 `server.ts` 是否存在自动选择。
 
@@ -87,8 +91,8 @@ cd _p19068-clone-check && npm ci --prefer-offline --no-audit --no-fund   # added
 矩阵命令（工作仓内，每分支切换后执行；执行前确保 8146 / 8147 未被占用）：
 
 ```bash
-git checkout <分支>
-npx vitest run --config vitest.config.ts --reporter=json --outputFile=../.workbuddy/p19068_ledgers/<分支>.json
+git checkout <分支>   # 在独立工作树或克隆内串行切换；补丁通道先回到 main 再 git apply
+npx vitest run --config vitest.config.ts --reporter=json --outputFile=<台账路径>.json
 ```
 
 | 分支/状态 | 通过 | 失败 | 红集 | 台账 |
@@ -213,5 +217,6 @@ npx vitest run --config vitest.config.ts --reporter=json --outputFile=../.workbu
   `b1`/`b3` 断言等待 ≥950ms（`Retry-After: 1`）；`b2` 断言退避累计 ≥2800ms（理论 3000ms）与 ≥550ms（理论 600ms）。
   同机多次运行与克隆复验均稳定通过，未见时序抖动。
 - `b2` 用真实休眠验证指数退避，单次判分因此约 31–53 秒；这是判分口径选择（不注入假时钟），已在 `TASK.md §6` 说明。
-- `evidence/clone/*.json` 中的绝对路径来自克隆目录 `_p19068-clone-check`（验证后已删除），不影响台账里的断言内容。
-- 本仓库当前仅本地提交（六分支），**未 push、未 POST solution**；交付冻结等待主人交叉验证放行（`SELF-CHECK.md` 末节）。
+- `evidence/clone/*.json` 中的绝对路径来自全新克隆目录（本机临时目录 `_p19068-clone-check`），不影响台账里的断言内容。
+- 本仓库先经本地冻结与独立交叉验证；交叉验证发现的 P1/P2 判分覆盖缺口已按第 4 轮轨迹修复并全量重跑台账；
+  随后按主人「先修复然后交付」的明确指令执行远程建仓、推送与提交（远程 HEAD 以交付时 `git ls-remote` 回读为准）。

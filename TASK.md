@@ -186,7 +186,7 @@ Webhook 判定顺序与文案（逐字节按下列中文文案，判分器断言
   `git apply` 后各自 30/30（`evidence/ledger-main+fix-patch.json`、`evidence/ledger-main+alt-patch.json`）。
 - 判分资产 = `verifier/` 8 文件 + `vitest.config.ts` + `mock-erp/` 2 文件 + `fixtures/erp_events.json` +
   `migrations/001_crmkit.sql` + `scripts/` 3 文件 + `package.json` + `package-lock.json` + `tsconfig.json`，共 19 个，
-  六个分支逐字节一致（聚合 sha256 `75656ab7231772185ed82b98e1a0026f9c5bb1475647f948ce7c67e43a21bf63`，逐文件见 `EVIDENCE.md §1`）。
+  六个分支逐字节一致（聚合 sha256 `c40a28c2dc52330f8f9642b37a355203cc5d82feacd9a594224ce20254a5fb67`，逐文件见 `EVIDENCE.md §1`）。
 
 ## 6. 环境与启动
 
