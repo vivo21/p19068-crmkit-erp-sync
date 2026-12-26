@@ -1,7 +1,5 @@
-// 状态聚合：游标（sync_state）+ 计数（客户/流水/跳过/冲突），失败数 = 跳过 + 冲突。
-import { readCounts } from "../repos/eventsRepo";
-import { readSyncState } from "../repos/syncRepo";
-import { countCustomers } from "../repos/syncRepo";
+// 状态聚合（alt-ref）：单条 SQL 把游标与各计数一次取齐。
+import { pool } from "../db";
 
 export interface StatusData {
   cursor_ts: string | null;
@@ -16,18 +14,27 @@ export interface StatusData {
 }
 
 export async function getStatus(): Promise<StatusData> {
-  const state = await readSyncState();
-  const counts = await readCounts();
-  const customerCount = await countCustomers();
+  const row = (
+    await pool.query(
+      `SELECT s.cursor_ts, s.cursor_id, s.last_synced_at, s.last_error,
+              (SELECT count(*)::int FROM customers) AS customer_count,
+              (SELECT count(*)::int FROM event_log) AS event_count,
+              (SELECT count(*)::int FROM event_log WHERE status = 'skipped') AS skipped_count,
+              (SELECT count(*)::int FROM event_conflicts) AS conflict_count
+       FROM sync_state s WHERE s.id = 1`
+    )
+  ).rows[0];
+  const skipped = Number(row.skipped_count);
+  const conflicts = Number(row.conflict_count);
   return {
-    cursor_ts: state.cursor_ts,
-    cursor_id: state.cursor_id,
-    last_synced_at: state.last_synced_at,
-    customer_count: customerCount,
-    event_count: counts.event_count,
-    skipped_count: counts.skipped_count,
-    conflict_count: counts.conflict_count,
-    failed_count: counts.skipped_count + counts.conflict_count,
-    last_error: state.last_error
+    cursor_ts: row.cursor_ts ? new Date(row.cursor_ts).toISOString() : null,
+    cursor_id: row.cursor_id ?? null,
+    last_synced_at: row.last_synced_at ? new Date(row.last_synced_at).toISOString() : null,
+    customer_count: Number(row.customer_count),
+    event_count: Number(row.event_count),
+    skipped_count: skipped,
+    conflict_count: conflicts,
+    failed_count: skipped + conflicts,
+    last_error: row.last_error ?? null
   };
 }

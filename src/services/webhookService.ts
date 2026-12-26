@@ -1,16 +1,16 @@
-// Webhook 服务：先验签与时间窗（原始字节），再解析；幂等靠 event_log 唯一索引占坑，
-// 版本守卫在客户行锁内做（低版本/同版本一律 skipped 留痕）。
+// Webhook 服务（alt-ref）：先查后插判定幂等（唯一索引兜底竞态），
+// 版本守卫交给条件 UPDATE ... WHERE version < 新版本，失败再尝试新增。
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import type { Request, Response } from "express";
 import type { Config } from "../config";
 import { withTx } from "../db";
+import { guardedApplyEvent, type CustomerPayload } from "../repos/customersRepo";
 import {
-  insertCustomerFromEvent,
-  lockCustomerVersion,
-  updateCustomerFromEvent,
-  type CustomerPayload
-} from "../repos/customersRepo";
-import { findEventHash, insertConflict, markEventStatus, tryInsertEvent } from "../repos/eventsRepo";
+  insertConflict,
+  insertEventSkipped,
+  lookupEvent,
+  markEventStatus
+} from "../repos/eventsRepo";
 
 type Outcome = { http: number; body: Record<string, unknown> };
 
@@ -45,47 +45,48 @@ function parseEvent(evt: any): { event_id: string; type: string; data: CustomerP
   };
 }
 
+async function duplicateOrConflict(
+  tx: Parameters<Parameters<typeof withTx>[0]>[0],
+  eventId: string,
+  hash: string,
+  data: CustomerPayload
+): Promise<Outcome> {
+  const stored = await lookupEvent(tx, eventId);
+  if (!stored) {
+    // 占坑失败但读不到既有行只可能是隔离级别异常，按失败处理
+    throw new Error("event_log 占坑后读不到既有行");
+  }
+  if (stored.payload_hash !== hash) {
+    await insertConflict(tx, eventId, hash, stored.payload_hash);
+    return { http: 409, body: { code: 409, msg: "事件载荷与已接收记录不一致", data: { event_id: eventId } } };
+  }
+  return {
+    http: 200,
+    body: {
+      code: 0,
+      msg: "ok",
+      data: { status: "duplicate", event_id: eventId, customer_id: data.id, version: data.version }
+    }
+  };
+}
+
 async function applyEvent(evt: { event_id: string; type: string; data: CustomerPayload }, hash: string): Promise<Outcome> {
   const data = evt.data;
   return await withTx(async (tx): Promise<Outcome> => {
-    const owned = await tryInsertEvent(tx, {
+    // 先查：同 event_id 已入库直接按载荷指纹给 duplicate / 409 冲突
+    const pre = await lookupEvent(tx, evt.event_id);
+    if (pre) return duplicateOrConflict(tx, evt.event_id, hash, data);
+    // 新事件：唯一索引占坑；并发落败者回头走 duplicate/conflict 判定
+    const inserted = await insertEventSkipped(tx, {
       event_id: evt.event_id,
       type: evt.type,
       customer_id: data.id,
       version: data.version,
       payload_hash: hash
     });
-    if (!owned) {
-      const storedHash = await findEventHash(tx, evt.event_id);
-      if (storedHash === null) throw new Error("event_log 占坑后读不到既有行");
-      if (storedHash !== hash) {
-        await insertConflict(tx, evt.event_id, hash, storedHash);
-        return {
-          http: 409,
-          body: { code: 409, msg: "事件载荷与已接收记录不一致", data: { event_id: evt.event_id } }
-        };
-      }
-      return {
-        http: 200,
-        body: {
-          code: 0,
-          msg: "ok",
-          data: { status: "duplicate", event_id: evt.event_id, customer_id: data.id, version: data.version }
-        }
-      };
-    }
+    if (!inserted) return duplicateOrConflict(tx, evt.event_id, hash, data);
 
-    const current = await lockCustomerVersion(tx, data.id);
-    let outcome: "applied" | "skipped";
-    if (current !== null && data.version <= current) {
-      outcome = "skipped";
-    } else if (current !== null) {
-      await updateCustomerFromEvent(tx, data);
-      outcome = "applied";
-    } else {
-      await insertCustomerFromEvent(tx, data);
-      outcome = "applied";
-    }
+    const outcome = await guardedApplyEvent(tx, data);
     await markEventStatus(tx, evt.event_id, outcome);
     return {
       http: 200,

@@ -1,4 +1,4 @@
-// 同步游标仓储：游标与每页数据同事务推进（断点续拉的落点）。
+// 同步游标仓储（alt-ref）：UPSERT 式推进游标，仍在页事务内提交。
 import { pool, type Queryable } from "../db";
 
 export interface SyncState {
@@ -19,10 +19,13 @@ export async function readSyncState(): Promise<SyncState> {
   };
 }
 
-// 必须在页事务内调用：数据写入与游标推进一起提交或一起回滚
-export async function saveCursor(tx: Queryable, ts: string, id: string): Promise<void> {
+export async function advanceCursor(tx: Queryable, ts: string, id: string): Promise<void> {
   await tx.query(
-    "UPDATE sync_state SET cursor_ts = $1, cursor_id = $2, last_synced_at = now(), last_error = NULL WHERE id = 1",
+    `INSERT INTO sync_state (id, cursor_ts, cursor_id, last_synced_at, last_error)
+     VALUES (1, $1, $2, now(), NULL)
+     ON CONFLICT (id) DO UPDATE SET
+       cursor_ts = EXCLUDED.cursor_ts, cursor_id = EXCLUDED.cursor_id,
+       last_synced_at = now(), last_error = NULL`,
     [ts, id]
   );
 }

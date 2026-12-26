@@ -1,10 +1,10 @@
-// 增量同步服务：updated_since + id 游标翻页，每页数据与游标同事务提交。
-// 新条目过多（>1 页）时逐页推进；空增量不写库；以 has_more/next_cursor 判停。
+// 增量同步服务（alt-ref）：每页一个事务 + 一次 jsonb 批量 upsert + UPSERT 游标；
+// 以 has_more / next_cursor 判停，空增量不开事务。
 import { withTx } from "../db";
 import type { Config } from "../config";
 import { ErpClient } from "../erpClient";
-import { upsertSynced, type CustomerPayload } from "../repos/customersRepo";
-import { readSyncState, saveCursor } from "../repos/syncRepo";
+import { bulkUpsertSynced, type CustomerPayload } from "../repos/customersRepo";
+import { advanceCursor, readSyncState } from "../repos/syncRepo";
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
 
@@ -28,25 +28,22 @@ export async function runSync(erp: ErpClient, cfg: Config): Promise<SyncResult> 
 
   for (;;) {
     const res = await erp.listCustomers(since, cursor, cfg.pageSize);
-    const rows: CustomerPayload[] = Array.isArray(res?.data) ? res.data : [];
+    const batch: CustomerPayload[] = Array.isArray(res?.data) ? res.data : [];
     pages++;
-    fetched += rows.length;
-    if (rows.length > 0) {
-      const last = rows[rows.length - 1];
-      const nextId = typeof res.next_cursor === "string" && res.next_cursor ? (res.next_cursor as string) : last.id;
-      await withTx(async (tx) => {
-        for (const c of rows) {
-          await upsertSynced(tx, c);
-        }
-        await saveCursor(tx, last.updated_at, last.id);
+    fetched += batch.length;
+    if (batch.length > 0) {
+      const tail = batch[batch.length - 1];
+      const written = await withTx(async (tx) => {
+        const n = await bulkUpsertSynced(tx, batch);
+        await advanceCursor(tx, tail.updated_at, tail.id);
+        return n;
       });
-      applied += rows.length;
-      since = last.updated_at;
-      cursor = nextId;
-      lastTs = last.updated_at;
-      lastId = last.id;
+      applied += written;
+      since = tail.updated_at;
+      cursor = typeof res.next_cursor === "string" && res.next_cursor ? res.next_cursor : tail.id;
+      lastTs = tail.updated_at;
+      lastId = tail.id;
     }
-    // 以 has_more / next_cursor 判停：满页末页的 has_more=false 必须立即停
     if (!res?.has_more || !res?.next_cursor) break;
   }
 

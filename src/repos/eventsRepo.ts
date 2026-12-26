@@ -1,4 +1,4 @@
-// 事件流水与冲突仓储：event_log(event_id) 唯一索引是幂等串行化锚点。
+// 事件流水与冲突仓储（alt-ref）：先查后插的幂等判定；剩余竞态由唯一索引兜底。
 import { pool, type Queryable } from "../db";
 
 export interface EventRow {
@@ -9,8 +9,19 @@ export interface EventRow {
   payload_hash: string;
 }
 
-// 尝试占坑；同 event_id 并发时后到者会等先到事务提交后拿到 0 行
-export async function tryInsertEvent(tx: Queryable, evt: EventRow): Promise<boolean> {
+export interface EventLookup {
+  payload_hash: string;
+  status: string;
+}
+
+export async function lookupEvent(tx: Queryable, eventId: string): Promise<EventLookup | null> {
+  const r = await tx.query("SELECT payload_hash, status FROM event_log WHERE event_id = $1", [eventId]);
+  if ((r.rowCount ?? 0) === 0) return null;
+  return { payload_hash: r.rows[0].payload_hash as string, status: r.rows[0].status as string };
+}
+
+// 新事件占坑：以 skipped 起步，版本判定后再改成 applied / skipped
+export async function insertEventSkipped(tx: Queryable, evt: EventRow): Promise<boolean> {
   const r = await tx.query(
     `INSERT INTO event_log (event_id, type, customer_id, version, status, payload_hash)
      VALUES ($1, $2, $3, $4, 'skipped', $5)
@@ -19,11 +30,6 @@ export async function tryInsertEvent(tx: Queryable, evt: EventRow): Promise<bool
     [evt.event_id, evt.type, evt.customer_id, evt.version, evt.payload_hash]
   );
   return (r.rowCount ?? 0) === 1;
-}
-
-export async function findEventHash(tx: Queryable, eventId: string): Promise<string | null> {
-  const r = await tx.query("SELECT payload_hash FROM event_log WHERE event_id = $1", [eventId]);
-  return r.rows[0] ? (r.rows[0].payload_hash as string) : null;
 }
 
 export async function markEventStatus(tx: Queryable, eventId: string, status: "applied" | "skipped"): Promise<void> {
