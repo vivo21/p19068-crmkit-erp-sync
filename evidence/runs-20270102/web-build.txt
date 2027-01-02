@@ -1,0 +1,6 @@
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.32 kB │ gzip:  0.26 kB
+dist/assets/index-B4rtMweZ.js  144.26 kB │ gzip: 46.84 kB
+✓ built in 591ms

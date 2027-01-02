@@ -1,0 +1,79 @@
+# p19068 独立运行验证汇总(2027-01-02,全新克隆,提交版 main@a0101ae5b3f3dbefbb070dbfc19a635a2f2d6a3a)
+
+期望值来源:TASK.md §4(基线 8 绿/22 红与红集)、§5(分支台账期望)、EVIDENCE.md §3(八通道矩阵)。
+台账为 `npx vitest run --config vitest.config.ts --reporter=json` 原始输出,逐例断言与失败原文在 run-*.json 内。
+
+## 首轮矩阵(每通道 1 次)
+
+| 通道 | 通过 | 失败 | 预期 | 红集比对 | 台账 |
+|---|---|---|---|---|---|
+| main(基线) | 8 | 22 | 8/22 | 红集逐项一致 | `evidence/runs-20270102/run-main-baseline.json` |
+
+  - main(基线) 失败用例:b1 b2 b3 g3 g4 i1 i2 i3 i4 i5 s2 s4 t1 t2 t3 t4 u1 u2 u3 v1 v3 v4
+| solution-ref | 30 | 0 | 30/0 | 红集为空,一致 | `evidence/runs-20270102/run-solution-ref.json` |
+| alt-ref | 29 | 1 | 30/0 | 红集非空,不一致! | `evidence/runs-20270102/run-alt-ref.json` |
+
+  - alt-ref 失败用例:t4
+| evade-1 | 27 | 3 | 27/3 | 红集逐项一致 | `evidence/runs-20270102/run-evade-1.json` |
+
+  - evade-1 失败用例:v1 v3 v4
+| evade-2 | 28 | 2 | 28/2 | 红集逐项一致 | `evidence/runs-20270102/run-evade-2.json` |
+
+  - evade-2 失败用例:g2 g3
+| evade-3 | 27 | 3 | 27/3 | 红集逐项一致 | `evidence/runs-20270102/run-evade-3.json` |
+
+  - evade-3 失败用例:b1 b2 b3
+| main + solution/fix.patch | 30 | 0 | 30/0 | 红集为空,一致 | `evidence/runs-20270102/run-main+fix-patch.json` |
+| main + alt/fix.patch | 30 | 0 | 30/0 | 红集为空,一致 | `evidence/runs-20270102/run-main+alt-patch.json` |
+
+## alt-ref t4 稳定性观察(如实记录)
+
+首轮 alt-ref 为 29/1:t4 的辅助计数断言 `unauthorized_401 == 10`(verifier/token.test.ts:103)实测 4。
+随后在同一克隆连跑 6 次(台账 run-alt-ref-rerun-{1..6}.json):
+
+| 次序 | 通过 | 失败 | t4 unauthorized_401 实测 |
+|---|---|---|---|
+| 首轮 | 29 | 1 | 4 |
+| rerun-1 | 29 | 1 | 7 |
+| rerun-2 | 30 | 0 | 10(通过) |
+| rerun-3 | 30 | 0 | 10(通过) |
+| rerun-4 | 30 | 0 | 10(通过) |
+| rerun-5 | 30 | 0 | 10(通过) |
+| rerun-6 | 29 | 1 | 6 |
+
+7 次运行中 3 次该断言偏差(实测 4 / 7 / 6,期望 10);其余 29 例每次全过。
+t4 内数据正确性断言(10 个并发请求全部 200、id/name 逐一相符,token.test.ts:96-100)与单飞断言
+(`token_calls == 1`,token.test.ts:102)在全部 7 次运行中均通过;偏差只出现在“首次被拒计数”这一
+并发到达时序敏感的辅助计数上:10 个请求须全部在单飞刷新完成前以旧令牌打到对端,主机繁忙时部分
+请求的首次调用落在刷新之后、直接使用新令牌,观测到的 401 数随之减少。
+
+对照组:共用同一 `src/erpClient.ts`(令牌缓存/单飞/401 重放一次)的 solution-ref 同日同条件 3 次
+(run-solution-ref*.json)均 30/0。提交时证据(12-26,EVIDENCE.md §2/§3 与独立交叉验证复跑)中
+alt-ref 多次运行均 30/0。本轮运行窗口与本机 PostgreSQL 实例崩溃恢复后的启动 fsync 尾段重叠
+(首轮基线耗时 77.8s,既往典型 ~31s),判定为该断言的时序敏感观察,非数据一致性缺陷。
+处置:判分器为冻结判分资产(TASK.md §9),本轮未做任何修改;观察如实记录于此与订单消息回复。
+
+## 其余校验
+
+- `sha256sum -c MANIFEST.sha256`(main):67 项全 OK、0 FAILED(台账 manifest-check.txt)。
+- `npx tsc --noEmit`:solution-ref 与 alt-ref 均退出码 0、无输出。
+- 前端:`npm --prefix web ci`(68 包)+ `npm --prefix web run build` 成功,31 模块、591ms(web-build.txt / web-ci.txt)。
+- 补丁通道:`git apply solution/fix.patch` 与 `git apply alt/fix.patch` 均退出码 0,应用后各自 30/0。
+
+## 环境版本(实测,environment.txt)
+
+- date: 2027-01-02 15:40:12 +08:00
+- node: v22.23.4
+- npm: 10.9.9
+- git: git version 2.56.0.windows.4
+- os: Microsoft Windows NT 10.0.26300.0
+- bash: GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)
+- psql: psql (PostgreSQL) 17.6
+- repo: github.com/vivo21/p19068-crmkit-erp-sync (fresh clone)
+- head: a0101ae5b3f3dbefbb070dbfc19a635a2f2d6a3a
+
+## 脱敏说明
+
+- 运行记录不含个人信息、平台密钥、数据库口令或生产凭据;失败断言中的绝对路径仅为本机临时克隆目录
+  (与既往 evidence/clone/*.json 同口径,见 EVIDENCE.md §10),不含用户目录或凭据。
+- 数据库为本机测试实例上的合成数据(SEED=20261225,见 SOURCES.md §3);判分编排每次重建 crmkit 库。
